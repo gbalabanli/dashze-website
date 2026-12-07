@@ -1,0 +1,286 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppHero from '../../components/AppHero.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { appBySlug } from '../../lib/apps';
+import { EMAIL, u } from '../../lib/site';
+
+const app = appBySlug('posture-plus')!;
+
+const screenshots = [
+  {
+    src: '/apps/posture-plus/screens/01-today.jpg',
+    alt: 'Posture Plus Today screen with a five-minute neck and shoulder routine and a three-day streak.',
+    caption: 'Today',
+  },
+  {
+    src: '/apps/posture-plus/screens/02-player.jpg',
+    alt: 'Posture Plus player showing a chin tuck exercise, a setup instruction, and a running timer.',
+    caption: 'Player',
+  },
+  {
+    src: '/apps/posture-plus/screens/03-tick.jpg',
+    alt: 'Posture Plus player at zero seconds with the green check control ready to advance.',
+    caption: 'Tick gate',
+  },
+  {
+    src: '/apps/posture-plus/screens/04-drawer.jpg',
+    alt: 'Posture Plus program drawer listing the exercises in the current routine.',
+    caption: 'Program drawer',
+  },
+  {
+    src: '/apps/posture-plus/screens/05-progress.jpg',
+    alt: 'Posture Plus progress screen with streak, total minutes, weekly days, and completion history.',
+    caption: 'Progress',
+  },
+  {
+    src: '/apps/posture-plus/screens/06-preview.jpg',
+    alt: 'Posture Plus routine preview showing the exercise list and timing before starting.',
+    caption: 'Preview',
+  },
+];
+
+const features = [
+  {
+    icon: 'layers',
+    title: '8 programs',
+    body: 'Desk-side, neck-and-shoulder, chest-opening, scapular mobility, and core-focused sequences.',
+  },
+  {
+    icon: 'book',
+    title: '33 exercises',
+    body: 'Each one includes step-by-step guidance, timing, and set information — no guesswork.',
+  },
+  {
+    icon: 'clock',
+    title: '5 to 25 minutes',
+    body: 'Five session lengths, so a routine can fit a coffee break or a longer evening reset.',
+  },
+  {
+    icon: 'check',
+    title: 'Tick-gated player',
+    body: 'The timer never jumps ahead. At 00:00 the control becomes a check; you decide when to move on.',
+  },
+  {
+    icon: 'globe',
+    title: 'English + Türkçe',
+    body: 'The interface follows your phone language, with English as the fallback.',
+  },
+  {
+    icon: 'play',
+    title: 'Video + written fallback',
+    body: 'Some exercises include a short demonstration. If it cannot load, the written guide takes over.',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Progress on your phone',
+    body: 'Streaks, total minutes, weekly days, and history stay in app-private storage.',
+  },
+  {
+    icon: 'shield',
+    title: 'No account, no ads',
+    body: 'No sign-up, no cloud profile, no advertising SDK. Open the app and move.',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Choose a routine',
+    body: 'Pick a focus and a length: five quiet minutes at the desk or a longer neck-and-shoulder session.',
+  },
+  {
+    num: '02',
+    title: 'Preview the flow',
+    body: 'See the exercise list, timing, and sets before you start. No surprises halfway through.',
+  },
+  {
+    num: '03',
+    title: 'Move at your pace',
+    body: 'Pause, skip, or repeat. When the timer reaches zero, the green check waits for you.',
+  },
+];
+
+const audiences = [
+  {
+    title: 'Desk workers',
+    body: 'For long stretches at a screen, when your neck and shoulders need a deliberate reset.',
+  },
+  {
+    title: 'Movement breakers',
+    body: 'For fitting a short, guided session between meetings instead of scrolling through one.',
+  },
+  {
+    title: 'Habit builders',
+    body: 'For turning posture awareness into a repeatable routine with a visible streak.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Posture Plus',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Android',
+  url: 'https://dashze.com/apps/posture-plus/',
+  description:
+    'Posture Plus offers short, guided posture and mobility routines with on-device progress, English and Turkish support, and no account.',
+  inLanguage: ['en', 'tr'],
+  publisher: { '@type': 'Organization', name: 'Dashze Labs', url: 'https://dashze.com' },
+};
+---
+
+<Base
+  title="Posture Plus — Dashze Labs"
+  description="Posture Plus offers short, guided posture and mobility routines for desk days: 8 programs, 33 exercises, English and Turkish, and progress that stays on your phone."
+  canonicalPath="/apps/posture-plus/"
+  ogImageAlt="Posture Plus — daily posture and mobility routines by Dashze Labs."
+  jsonLd={jsonLd}
+>
+  <AppHero
+    app={app}
+    tagline="Daily posture and mobility routines for a straighter, more comfortable back."
+    chips={['8 programs', '9 routines', '33 exercises', '5–25 min', 'English + Türkçe']}
+    primaryLabel="Coming soon to Google Play"
+    primaryDisabled
+    secondaryLabel="Read privacy policy"
+    secondaryHref={u('/privacy/posture-plus/')}
+    visualSrc="/apps/posture-plus/screens/01-today.jpg"
+    visualAlt="Posture Plus Today screen showing a short neck and shoulder routine."
+    glow="rgba(14, 159, 110, 0.22)"
+    storeIcon="none"
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker kicker--mint">A look inside</span>
+        <h2>Quiet screens, clear instructions.</h2>
+        <p>Real captures from the release build — no device frames pretending to be UI.</p>
+      </div>
+      <ScreenshotGallery images={screenshots} label="Posture Plus screenshots" />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">What’s inside</span>
+        <h2>Enough structure to stop thinking about it.</h2>
+        <p>
+          A catalog of guided routines, a player that waits for you, and a progress view that
+          stays where it belongs.
+        </p>
+      </div>
+
+      <div class="grid grid--4">
+        {features.map((feature) => (
+          <article class="feature-item">
+            <span class="feature-icon"><Icon name={feature.icon} size={19} /></span>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>Three steps, no setup maze.</h2>
+      </div>
+      <div class="grid grid--3" style="gap: 32px;">
+        {steps.map((step) => (
+          <article class="step">
+            <span class="step-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="privacy-panel">
+        <span class="privacy-panel-icon"><Icon name="shield" size={22} /></span>
+        <div>
+          <h2>Your progress stays on your phone.</h2>
+          <p>
+            Posture Plus has no account, no analytics SDK, and no advertising. Routine selections,
+            completion records, and settings live in app-private storage. Clearing app data or
+            uninstalling removes them.
+          </p>
+          <ul>
+            <li>No sign-up, no login, no cloud profile.</li>
+            <li>No ads, no analytics, no sale of data.</li>
+            <li>
+              Some exercises use a YouTube embed. When you play a video, YouTube may process
+              playback and device data under Google’s policy. The written guide works without it.
+            </li>
+          </ul>
+          <p style="margin-top: 14px;">
+            <a href={u('/privacy/posture-plus/')}>Read the full Posture Plus policy →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Who it’s for</span>
+        <h2>Built for the gap between tasks.</h2>
+      </div>
+      <div class="grid grid--3">
+        {audiences.map((audience) => (
+          <article class="feature-item">
+            <h3>{audience.title}</h3>
+            <p>{audience.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="disclaimer">
+        <strong>Important note.</strong> Posture Plus is intended for general movement and
+        wellbeing. It is not medical diagnosis, treatment, or a substitute for professional health
+        advice. Consult a health professional if you have pain, an injury, or limited movement.
+        Move at a comfortable pace and stop if you feel strain.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="support-card">
+        <span class="kicker kicker--mint">Support</span>
+        <h3>Questions about Posture Plus?</h3>
+        <p>
+          Email us with your device model, app version, and what happened. We usually reply within
+          two business days.
+        </p>
+        <a class="text-link" href={`mailto:${EMAIL}?subject=Posture%20Plus%20support`}>
+          {EMAIL} <Icon name="arrow-up-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Want to know when Posture Plus lands?"
+    text="Email us and we will tell you when the Google Play listing goes live. No newsletter, no list, no noise."
+    primaryLabel="Email us"
+    secondaryLabel="See all apps"
+    secondaryHref={u('/apps/')}
+  />
+</Base>

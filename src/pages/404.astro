@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+---
+
+<Base
+  title="Page not found — Dashze"
+  description="That page is not here. Browse the Dashze apps, read the privacy policy, or head back home."
+  canonicalPath="/404/"
+  noindex
+>
+  <section class="not-found">
+    <div class="wrap">
+      <img
+        src={u('/logo/dashze-mark.png')}
+        width="64"
+        height="64"
+        alt=""
+        aria-hidden="true"
+        style="margin: 0 auto 18px; border-radius: 18px;"
+      />
+      <p class="error-code">404 · NOT FOUND</p>
+      <h1>This page took a rest day.</h1>
+      <p>
+        The link may be old, or the page may have moved. The apps and the policies are still where
+        you left them.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href={u('/')}>Back home</a>
+        <a class="btn btn-ghost" href={u('/apps/')}>Browse apps</a>
+        <a class="btn btn-ghost" href={u('/privacy/')}>Privacy</a>
+      </div>
+    </div>
+  </section>
+</Base>

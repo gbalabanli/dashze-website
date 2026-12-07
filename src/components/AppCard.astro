@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import { u } from '../lib/site';
+import type { AppEntry } from '../lib/apps';
+
+export interface Props {
+  app: AppEntry;
+}
+
+const { app } = Astro.props;
+
+const statusClass =
+  app.status === 'live' ? 'badge--live' : app.status === 'soon' ? 'badge--soon' : 'badge--concept';
+
+const style = `--app-accent: ${app.accent};`;
+---
+
+<article class:list={['app-card', { 'app-card--concept': app.status === 'concept' }]} style={style}>
+  <div class="app-card-top">
+    {app.icon ? (
+      <img
+        class="app-icon"
+        src={u(app.icon)}
+        width="52"
+        height="52"
+        alt={`${app.name} icon`}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <span class="app-icon app-icon--monogram" aria-hidden="true">{app.monogram}</span>
+    )}
+    <div>
+      <h3>
+        {app.href ? <a href={u(app.href)}>{app.name}</a> : app.name}
+      </h3>
+      <p class="app-sub">{app.categoryLabel}</p>
+    </div>
+    <span class:list={['badge', statusClass]}>{app.statusShort}</span>
+  </div>
+
+  <p class="app-desc">{app.tagline}</p>
+
+  <ul class="chips" aria-label={`${app.name} highlights`}>
+    {app.chips.map((chip) => <li class="chip">{chip}</li>)}
+  </ul>
+
+  <div class="app-card-foot">
+    {app.href ? (
+      <a class="text-link" href={u(app.href)}>
+        View app <Icon name="arrow-right" size={15} />
+      </a>
+    ) : (
+      <span class="mono">In exploration</span>
+    )}
+    {app.storeUrl && (
+      <a
+        class="text-link text-link--muted"
+        href={app.storeUrl}
+        target="_blank"
+        rel="noopener"
+      >
+        Google Play <Icon name="arrow-up-right" size={14} />
+      </a>
+    )}
+  </div>
+</article>

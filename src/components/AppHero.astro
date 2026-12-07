@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { u } from '../lib/site';
+import type { AppEntry } from '../lib/apps';
+
+export interface Props {
+  app: AppEntry;
+  tagline: string;
+  chips: string[];
+  primaryLabel: string;
+  primaryHref?: string;
+  primaryDisabled?: boolean;
+  secondaryLabel: string;
+  secondaryHref: string;
+  visualSrc: string;
+  visualAlt: string;
+  glow?: string;
+  storeIcon?: 'play' | 'none';
+}
+
+const {
+  app,
+  tagline,
+  chips,
+  primaryLabel,
+  primaryHref,
+  primaryDisabled = false,
+  secondaryLabel,
+  secondaryHref,
+  visualSrc,
+  visualAlt,
+  glow = 'rgba(14, 159, 110, 0.2)',
+  storeIcon = 'play',
+} = Astro.props;
+
+const statusClass =
+  app.status === 'live' ? 'badge--live' : app.status === 'soon' ? 'badge--soon' : 'badge--concept';
+
+const isExternal = primaryHref?.startsWith('http') ?? false;
+---
+
+<section class="app-hero" style={`--app-glow: ${glow};`}>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href={u('/')}>Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={u('/apps/')}>Apps</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">{app.name}</span>
+    </nav>
+
+    <div class="app-hero-grid" style="margin-top: 26px;">
+      <div>
+        <span class:list={['badge', statusClass]}>{app.statusLabel}</span>
+
+        <div class="app-title">
+          <img
+            src={u(app.icon!)}
+            width="72"
+            height="72"
+            alt={`${app.name} icon`}
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <h1>{app.name}</h1>
+            {app.subtitle && <p class="app-subtitle">{app.subtitle}</p>}
+          </div>
+        </div>
+
+        <p class="app-tagline">{tagline}</p>
+
+        <div class="app-actions">
+          {primaryDisabled || !primaryHref ? (
+            <span class="btn btn-primary btn-lg" aria-disabled="true">{primaryLabel}</span>
+          ) : (
+            <a
+              class="btn btn-primary btn-lg"
+              href={primaryHref}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener' : undefined}
+            >
+              {storeIcon === 'play' && <Icon name="play" size={16} />}
+              {primaryLabel}
+            </a>
+          )}
+          <a class="btn btn-ghost btn-lg" href={secondaryHref}>{secondaryLabel}</a>
+        </div>
+
+        <ul class="app-meta chips" aria-label={`${app.name} highlights`}>
+          {chips.map((chip) => <li class="chip">{chip}</li>)}
+        </ul>
+      </div>
+
+      <div class="app-hero-visual">
+        <div class="device">
+          <img
+            src={u(visualSrc)}
+            width="540"
+            height="960"
+            alt={visualAlt}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

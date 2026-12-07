@@ -1,0 +1,195 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import Icon from '../components/Icon.astro';
+import {
+  absoluteUrl,
+  currentYear,
+  EMAIL,
+  LEGAL_NAME,
+  LOCATION,
+  NAV,
+  SITE_NAME,
+  STUDIO_NAME,
+  TAGLINE,
+  u,
+} from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Dashze is an independent app studio in İstanbul building focused mobile apps for work, play, and wellbeing.',
+  canonicalPath = '/',
+  ogImage = '/og/dashze-home.png',
+  ogImageAlt = 'Dashze — small apps, serious craft.',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const canonical = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl(ogImage);
+const year = currentYear();
+const path = Astro.url.pathname;
+
+const isActive = (href: string) => {
+  if (href.startsWith('/#')) return false;
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(href);
+};
+
+const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const menuLinks = [
+  { href: '/apps/', label: 'All apps' },
+  { href: '/#studio', label: 'Studio' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/support/', label: 'Support' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#4B3AF0" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.png')} sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="manifest" href={u('/site.webmanifest')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <title>{title}</title>
+
+    {jsonLdItems.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href={u('/')} aria-label={`${SITE_NAME} home`}>
+          <img
+            class="brand-mark"
+            src={u('/logo/dashze-mark.png')}
+            width="30"
+            height="30"
+            alt=""
+            aria-hidden="true"
+          />
+          <span class="brand-word">dashze</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          {NAV.map((item) => (
+            <a href={u(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="nav-right">
+          <a class="btn btn-primary btn-sm" href={u('/apps/')}>See our apps</a>
+          <details class="menu">
+            <summary>Menu</summary>
+            <div class="menu-panel">
+              {menuLinks.map((item) => (
+                <a href={u(item.href)}>{item.label}</a>
+              ))}
+              <a href={`mailto:${EMAIL}`}>Contact</a>
+              <a class="menu-cta" href={u('/apps/')}>See our apps</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href={u('/')} aria-label={`${SITE_NAME} home`}>
+            <img
+              class="brand-mark"
+              src={u('/logo/dashze-mark.png')}
+              width="30"
+              height="30"
+              alt=""
+              aria-hidden="true"
+            />
+            <span class="brand-word">dashze</span>
+          </a>
+          <p>{TAGLINE} Independent mobile apps for work, play, and wellbeing.</p>
+          <span class="footer-badge">Local-first by default</span>
+        </div>
+
+        <div class="footer-col">
+          <h3>Apps</h3>
+          <a href={u('/apps/')}>All apps</a>
+          <a href={u('/apps/posture-plus/')}>Posture Plus</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Studio</h3>
+          <a href={u('/#studio')}>About Dashze</a>
+          <a href={u('/#principles')}>How we build</a>
+          <a href={u('/support/')}>Support</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <a href={u('/privacy/')}>Privacy policy</a>
+          <a href={u('/privacy/posture-plus/')}>Posture Plus policy</a>
+          <a href={u('/terms/')}>Terms of use</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={u('/support/')}>{LOCATION}</a>
+        </div>
+      </div>
+
+      <div class="wrap footer-bottom">
+        <span>© {year} {STUDIO_NAME}. All rights reserved.</span>
+        <span>{LEGAL_NAME} · {LOCATION}</span>
+        <span>No cookies. No trackers.</span>
+      </div>
+    </footer>
+  </body>
+</html>

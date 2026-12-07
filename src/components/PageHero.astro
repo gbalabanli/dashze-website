@@ -1,0 +1,40 @@
+---
+import { u } from '../lib/site';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  kicker?: string;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+}
+
+const { kicker, title, lede, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumb" aria-label="Breadcrumb">
+        {crumbs.map((crumb, index) => (
+          <>
+            {index > 0 && <span class="sep" aria-hidden="true">/</span>}
+            {crumb.href ? (
+              <a href={u(crumb.href)}>{crumb.label}</a>
+            ) : (
+              <span aria-current="page">{crumb.label}</span>
+            )}
+          </>
+        ))}
+      </nav>
+    )}
+    {kicker && <span class="kicker">{kicker}</span>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>

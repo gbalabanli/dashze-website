@@ -1,0 +1,21 @@
+{
+  "name": "Dashze",
+  "short_name": "Dashze",
+  "description": "Small apps. Serious craft. Mobile apps for work, play, and wellbeing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBFBF8",
+  "theme_color": "#4B3AF0",
+  "icons": [
+    {
+      "src": "/logo/dashze-mark-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo/dashze-mark.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

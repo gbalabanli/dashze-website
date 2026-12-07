@@ -1,0 +1,44 @@
+---
+const principles = [
+  {
+    num: '01',
+    title: 'Local-first by default',
+    body: 'Your progress lives on your phone. When an app genuinely needs a service, we say so in plain English — and give you the switch.',
+  },
+  {
+    num: '02',
+    title: 'One job done well',
+    body: 'Small surfaces, clear rules, no feature bloat. Every screen has to earn its place before it ships.',
+  },
+  {
+    num: '03',
+    title: 'Calm by default',
+    body: 'No ads, no countdowns, no dark patterns. The app waits for you instead of pulling at you.',
+  },
+  {
+    num: '04',
+    title: 'Honest privacy',
+    body: 'Short policies, visible controls, and no tracking for tracking’s sake. If we cannot explain it simply, we do not ship it.',
+  },
+];
+---
+
+<section class="section band" id="principles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How we build</span>
+      <h2>Four rules we keep coming back to.</h2>
+      <p>They are not a manifesto. They are the checks we run before an app leaves the studio.</p>
+    </div>
+
+    <div class="grid grid--2" style="gap: 40px 56px;">
+      {principles.map((principle) => (
+        <article class="principle">
+          <span class="principle-num">{principle.num}</span>
+          <h3>{principle.title}</h3>
+          <p>{principle.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

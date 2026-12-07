@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import FeaturedApp from '../components/FeaturedApp.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import AppCard from '../components/AppCard.astro';
+import Principles from '../components/Principles.astro';
+import Studio from '../components/Studio.astro';
+import PrivacyTeaser from '../components/PrivacyTeaser.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Icon from '../components/Icon.astro';
+import { APPS } from '../lib/apps';
+import { DESCRIPTION, EMAIL, SITE, u } from '../lib/site';
+
+const faqItems = [
+  {
+    q: 'Are the apps free?',
+    a: 'Posture Plus has not launched yet; its Google Play listing will show the final price before you install. We do not plan to use ads in our apps.',
+  },
+  {
+    q: 'Do you show ads?',
+    a: 'No. Posture Plus bundles no advertising SDK, and we are not planning banners, interstitials, or rewarded ads.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. Posture Plus has no sign-up, login, or cloud profile. Your records belong to your device, not an identity.',
+  },
+  {
+    q: 'Where is my data stored?',
+    a: 'Posture Plus keeps routine progress on your phone. It has no analytics SDK and no developer backend. The only off-device path is optional YouTube video playback, explained in the policy.',
+  },
+  {
+    q: 'How do I get support or delete my data?',
+    a: 'Email support@dashze.com with the app name. Clearing app storage or uninstalling removes local data; for anything already sent, we will tell you what can be deleted and confirm when possible.',
+  },
+  {
+    q: 'Who is Dashze Labs?',
+    a: 'Dashze Labs is the independent app studio behind Posture Plus, based in İstanbul. It is the developer name we use on Google Play and across this site.',
+  },
+  {
+    q: 'Are the business apps available?',
+    a: 'Not yet. Cards marked Concept are working ideas, not released products. We label them so nobody downloads a promise.',
+  },
+];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Dashze Labs',
+  alternateName: 'Dashze',
+  legalName: 'Dashze Labs',
+  url: SITE,
+  logo: `${SITE}/logo/dashze-mark.png`,
+  email: EMAIL,
+  description: DESCRIPTION,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Aydınevler Mahallesi 32/3',
+    addressLocality: 'İstanbul',
+    addressRegion: 'İstanbul (Anadolu)',
+    postalCode: '34854',
+    addressCountry: 'TR',
+  },
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Dashze',
+  url: SITE,
+  description: DESCRIPTION,
+  publisher: { '@type': 'Organization', name: 'Dashze Labs', url: SITE },
+};
+---
+
+<Base
+  title="Dashze — Small apps. Serious craft."
+  description={DESCRIPTION}
+  canonicalPath="/"
+  jsonLd={[organization, website]}
+>
+  <Hero />
+  <TrustStrip />
+
+  <FeaturedApp />
+
+  <section class="section band" id="categories">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">What we make</span>
+        <h2>Three kinds of useful.</h2>
+        <p>
+          Business tools, game breaks, and movement habits. Different jobs, same rule:
+          keep it focused, keep it calm, and keep your data on your side.
+        </p>
+      </div>
+      <CategoryGrid />
+    </div>
+  </section>
+
+  <section class="section" id="catalogue">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div class="sec-head-copy">
+          <span class="kicker">The catalogue</span>
+          <h2>Apps in the wild.</h2>
+          <p>
+            One app in release, and a few ideas we are testing. Concepts are labelled —
+            nothing is announced before it ships.
+          </p>
+        </div>
+        <a class="text-link" href="/apps/">
+          See all apps <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid grid--3">
+        {APPS.map((app) => <AppCard app={app} />)}
+        <a class="workshop-card" href={u('/apps/')}>
+          <span class="workshop-icon" aria-hidden="true"><Icon name="sparkles" size={22} /></span>
+          <h3>More in the workshop</h3>
+          <p>
+            Business tools, game ideas, and movement experiments are in progress. Concepts stay
+            labelled until they are real.
+          </p>
+          <span class="text-link">
+            See all apps <Icon name="arrow-right" size={16} />
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Principles />
+  <Studio />
+  <PrivacyTeaser />
+  <Faq items={faqItems} />
+  <FinalCta />
+</Base>

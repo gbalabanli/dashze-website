@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { u } from '../lib/site';
+---
+
+<section class="privacy-teaser">
+  <div class="wrap privacy-teaser-inner">
+    <span class="privacy-icon" aria-hidden="true">
+      <Icon name="shield" size={26} />
+    </span>
+    <div>
+      <h2>The policy is short. On purpose.</h2>
+      <p>
+        See how Posture Plus handles data, what stays on your phone, and the one optional
+        third-party path. No cookies on this site, and no tracking scripts.
+      </p>
+    </div>
+    <a class="btn btn-primary" href={u('/privacy/')}>
+      Read the policy <Icon name="arrow-right" size={16} />
+    </a>
+  </div>
+</section>

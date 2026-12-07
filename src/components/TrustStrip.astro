@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  { icon: 'smartphone', label: 'Local-first by default' },
+  { icon: 'shield', label: 'No ad SDKs' },
+  { icon: 'users', label: 'No account walls' },
+  { icon: 'globe', label: 'Built in İstanbul' },
+];
+---
+
+<div class="trust-strip">
+  <div class="wrap trust-inner">
+    {items.map((item) => (
+      <span class="trust-item">
+        <Icon name={item.icon} size={17} />
+        {item.label}
+      </span>
+    ))}
+  </div>
+</div>

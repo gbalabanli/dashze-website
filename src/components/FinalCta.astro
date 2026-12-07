@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { EMAIL, u } from '../lib/site';
+
+export interface Props {
+  title?: string;
+  text?: string;
+  note?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title = 'Have an idea, a bug, or a question?',
+  text = 'Tell us what you are working on or what broke. We read every email, and we usually reply within two business days.',
+  note = 'Usually within 2 business days',
+  primaryLabel = 'Email us',
+  primaryHref = `mailto:${EMAIL}`,
+  secondaryLabel = 'Support & FAQ',
+  secondaryHref = u('/support/'),
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" href={primaryHref}>
+        {primaryLabel} <Icon name="mail" size={17} />
+      </a>
+      <a class="btn btn-ghost btn-lg" href={secondaryHref}>{secondaryLabel}</a>
+    </div>
+    <p class="cta-note">{note}</p>
+  </div>
+</section>

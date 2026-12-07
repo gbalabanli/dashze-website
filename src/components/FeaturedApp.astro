@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import { APPS } from '../lib/apps';
+import { u } from '../lib/site';
+
+const app = APPS.find((item) => item.slug === 'posture-plus')!;
+---
+
+<section class="section">
+  <div class="wrap">
+    <article class="featured-card">
+      <div class="featured-copy">
+        <span class="kicker kicker--mint">Featured app</span>
+        <div class="featured-title">
+          <img
+            src={u(app.icon!)}
+            width="60"
+            height="60"
+            alt="Posture Plus icon"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <h2>Posture Plus</h2>
+            <span class="badge badge--soon">Coming soon to Google Play</span>
+          </div>
+        </div>
+
+        <p class="lede">
+          Short, guided posture and mobility routines for desk days. Eight programs, 33 exercises,
+          and progress that never leaves your phone.
+        </p>
+
+        <ul class="chips" aria-label="Posture Plus highlights">
+          {app.chips.map((chip) => <li class="chip">{chip}</li>)}
+        </ul>
+
+        <div class="hero-actions" style="margin-top: 24px;">
+          <a class="btn btn-primary" href={u('/apps/posture-plus/')}>
+            View Posture Plus <Icon name="arrow-right" size={16} />
+          </a>
+          <a class="btn btn-ghost" href={u('/privacy/posture-plus/')}>Read the policy</a>
+        </div>
+      </div>
+
+      <div class="featured-visual">
+        <div class="device">
+          <img
+            src={u('/apps/posture-plus/screens/01-today.jpg')}
+            width="540"
+            height="960"
+            alt="Posture Plus Today screen showing a five-minute neck and shoulder routine."
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,137 @@
+---
+import LegalLayout from '../components/LegalLayout.astro';
+import { EMAIL } from '../lib/site';
+
+const toc = [
+  { id: 'acceptance', label: '1. Acceptance' },
+  { id: 'licence', label: '2. Your licence' },
+  { id: 'stores', label: '3. App store terms' },
+  { id: 'acceptable-use', label: '4. Acceptable use' },
+  { id: 'fitness-medical', label: '5. Fitness and medical disclaimer' },
+  { id: 'availability', label: '6. Availability and changes' },
+  { id: 'ip', label: '7. Intellectual property' },
+  { id: 'warranty', label: '8. No warranty' },
+  { id: 'liability', label: '9. Limitation of liability' },
+  { id: 'law', label: '10. Governing law' },
+  { id: 'contact', label: '11. Contact' },
+];
+---
+
+<LegalLayout
+  title="Terms of Use"
+  description="The terms that apply when you use Dashze Labs apps and dashze.com, including the medical disclaimer for Posture Plus."
+  canonicalPath="/terms/"
+  effective="7 December 2026"
+  reviewed="7 December 2026"
+  toc={toc}
+  sectionLabel="Terms"
+  sectionHref="/terms/"
+  badge="Legal"
+>
+  <Fragment slot="lede">
+    Plain terms for using our apps and this website. The short version: use them lawfully, expect
+    them as-is, and do not rely on a fitness app for medical advice.
+  </Fragment>
+
+  <div class="callout">
+    <p>
+      <strong>Short version.</strong> You may use the apps for personal purposes. Do not abuse,
+      reverse-engineer, or redistribute them. Posture Plus is a movement and wellbeing tool, not
+      medical care. The apps are provided “as is” to the extent the law allows.
+    </p>
+  </div>
+
+  <h2 id="acceptance">1. Acceptance</h2>
+  <p>
+    These terms are between you and <strong>Dashze Labs</strong>
+    (“Dashze Labs”, “we”, “us”), based at Aydınevler Mahallesi 32/3, 34854 İstanbul (Anadolu),
+    Türkiye. By installing a Dashze Labs app or using dashze.com, you agree to these terms. If you
+    do not agree, do not use the app or site.
+  </p>
+
+  <h2 id="licence">2. Your licence</h2>
+  <p>
+    We grant you a personal, non-exclusive, non-transferable, revocable licence to install and use
+    the apps on devices you own or control, for personal or internal business purposes. This
+    licence does not transfer ownership of the app or its content.
+  </p>
+
+  <h2 id="stores">3. App store terms</h2>
+  <p>
+    Apps downloaded from Google Play are also subject to Google Play's terms. If these terms
+    conflict with the store terms, the store terms apply to the extent required. Google is not a
+    party to these terms and has no obligation to provide support for the apps.
+  </p>
+
+  <h2 id="acceptable-use">4. Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>copy, modify, distribute, sell, or lease any part of the apps except as the law allows;</li>
+    <li>reverse-engineer or attempt to extract source code, except where that restriction is prohibited by law;</li>
+    <li>remove copyright, trademark, or other proprietary notices;</li>
+    <li>use the apps to break the law, infringe rights, or distribute malware;</li>
+    <li>interfere with the apps, this website, or another person's use of them;</li>
+    <li>misrepresent an app as your own product or as medically approved.</li>
+  </ul>
+
+  <h2 id="fitness-medical">5. Fitness and medical disclaimer</h2>
+  <p>
+    Posture Plus offers general movement and wellbeing routines. It is <strong>not</strong> medical
+    diagnosis, treatment, rehabilitation, or a substitute for professional health advice. It does
+    not monitor your form, and it cannot tell whether an exercise is safe for you.
+  </p>
+  <p>
+    Consult a qualified health professional before starting a new routine if you are pregnant, have
+    an injury, have a medical condition, or have been advised to limit movement. Stop immediately if
+    you feel pain, dizziness, or strain. You use the app at your own risk.
+  </p>
+
+  <h2 id="availability">6. Availability and changes</h2>
+  <p>
+    We may update, change, suspend, or discontinue an app or feature at any time. We do not promise
+    that an app will always be available, compatible with every device, or free of defects. Store
+    listings show the current price and requirements before you install.
+  </p>
+
+  <h2 id="ip">7. Intellectual property</h2>
+  <p>
+    The apps, this website, the Dashze name and mark, and their content are owned by Dashze Labs or
+    its licensors and are protected by applicable intellectual property laws. Third-party game
+    content, if any, and trademarks remain the property of their owners.
+  </p>
+
+  <h2 id="warranty">8. No warranty</h2>
+  <p>
+    To the maximum extent permitted by law, the apps and this website are provided “as is” and “as
+    available”, without warranties of any kind, whether express, implied, or statutory, including
+    merchantability, fitness for a particular purpose, accuracy, and non-infringement. Nothing in
+    these terms excludes a warranty that cannot be excluded by law.
+  </p>
+
+  <h2 id="liability">9. Limitation of liability</h2>
+  <p>
+    To the maximum extent permitted by law, Dashze Labs is not liable for indirect, incidental, special,
+    consequential, or punitive damages, or for loss of data, profits, revenue, or goodwill, arising
+    from your use of or inability to use the apps or this website. Where liability cannot be
+    excluded, our total liability is limited to the amount you paid for the app in the twelve months
+    before the claim, or the minimum amount required by law.
+  </p>
+  <p>
+    Nothing in these terms limits liability for fraud, wilful misconduct, death, personal injury
+    caused by negligence, or any other liability that cannot be limited by law.
+  </p>
+
+  <h2 id="law">10. Governing law</h2>
+  <p>
+    These terms are governed by the laws of Türkiye. The courts of İstanbul have jurisdiction,
+    unless mandatory consumer law in your country gives you a different forum. If any provision is
+    found unenforceable, the rest remains in effect.
+  </p>
+
+  <h2 id="contact">11. Contact</h2>
+  <p>
+    Questions about these terms: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+    <strong>Dashze Labs</strong><br />
+    Aydınevler Mahallesi 32/3, 34854 İstanbul (Anadolu), Türkiye
+  </p>
+</LegalLayout>

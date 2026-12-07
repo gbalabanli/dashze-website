@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { absoluteUrl, u } from '../lib/site';
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface PolicyApp {
+  name: string;
+  icon: string;
+  packageName: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  kicker?: string;
+  effective: string;
+  reviewed: string;
+  toc: TocItem[];
+  app?: PolicyApp;
+  sectionLabel?: string;
+  sectionHref?: string;
+  badge?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  kicker = 'Legal',
+  effective,
+  reviewed,
+  toc,
+  app,
+  sectionLabel = 'Privacy',
+  sectionHref = '/privacy/',
+  badge,
+} = Astro.props;
+
+const policyUrl = absoluteUrl(canonicalPath);
+---
+
+<Base title={`${title} — Dashze Labs`} description={description} canonicalPath={canonicalPath}>
+  <section class="legal-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href={u('/')}>Home</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={u(sectionHref)}>{sectionLabel}</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>
+
+      {badge && <span class="kicker">{badge}</span>}
+      <h1>{title}</h1>
+      <p class="lede"><slot name="lede" /></p>
+
+      <div class="legal-meta">
+        <span>Effective: <time datetime="2026-12-07">{effective}</time></span>
+        <span>Last reviewed: <time datetime="2026-12-07">{reviewed}</time></span>
+        <span>{sectionLabel} · Dashze</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap legal-grid">
+    <aside class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      {toc.map((item) => (
+        <a href={`#${item.id}`}>{item.label}</a>
+      ))}
+    </aside>
+
+    <div>
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        <nav class="toc-list" aria-label="On this page">
+          {toc.map((item) => (
+            <a href={`#${item.id}`}>{item.label}</a>
+          ))}
+        </nav>
+      </details>
+
+      {app && (
+        <div class="policy-app">
+          <img
+            src={u(app.icon)}
+            width="50"
+            height="50"
+            alt={`${app.name} icon`}
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <h2>{app.name}</h2>
+            <p>
+              {app.packageName} · <a href={policyUrl}>{policyUrl}</a>
+            </p>
+          </div>
+        </div>
+      )}
+
+      <slot name="before" />
+
+      <article class="prose">
+        <slot />
+        <a class="back-to-top" href="#main">↑ Back to top</a>
+      </article>
+    </div>
+  </div>
+</Base>

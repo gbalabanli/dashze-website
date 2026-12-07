@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { CATEGORIES } from '../lib/apps';
+import { u } from '../lib/site';
+
+const icons: Record<string, string> = {
+  business: 'briefcase',
+  games: 'gamepad',
+  fitness: 'activity',
+};
+---
+
+<div class="grid grid--3">
+  {CATEGORIES.map((category) => (
+    <a
+      class="category-card"
+      href={u(`/apps/#${category.slug}`)}
+      style={`--cat: ${category.accent}; --cat-soft: ${category.accentSoft};`}
+    >
+      <span class="category-icon">
+        <Icon name={icons[category.slug]} size={21} />
+      </span>
+      <h3>{category.title}</h3>
+      <p>{category.blurb}</p>
+      <span class="category-meta">{category.meta} →</span>
+    </a>
+  ))}
+</div>

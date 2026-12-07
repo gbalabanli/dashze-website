@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { u } from '../lib/site';
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Independent app studio · İstanbul</span>
+      <h1>Small apps.<br /><em>Serious craft.</em></h1>
+      <p class="hero-lede">
+        Dashze builds focused mobile apps for work, play, and wellbeing —
+        <strong>local-first, ad-free</strong>, and designed to stay out of your way.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href={u('/apps/')}>
+          Explore the apps <Icon name="arrow-right" size={17} />
+        </a>
+        <a class="btn btn-ghost btn-lg" href={u('/privacy/')}>Read our privacy promise</a>
+      </div>
+      <p class="hero-micro">No ad SDKs · No account walls · No noise</p>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-devices">
+        <div class="device device--left">
+          <img
+            src={u('/apps/posture-plus/screens/01-today.jpg')}
+            width="540"
+            height="960"
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="device device--main">
+          <img
+            src={u('/apps/posture-plus/screens/02-player.jpg')}
+            width="540"
+            height="960"
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="device device--right">
+          <img
+            src={u('/apps/posture-plus/screens/05-progress.jpg')}
+            width="540"
+            height="960"
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <span class="float-chip float-chip--fitness">Fitness</span>
+      <span class="float-chip float-chip--games">Games</span>
+      <span class="float-chip float-chip--business">Business</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import { u } from '../lib/site';
+
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface Props {
+  images: GalleryImage[];
+  label?: string;
+}
+
+const { images, label = 'App screenshots' } = Astro.props;
+---
+
+<div class="gallery" role="list" tabindex="0" aria-label={`${label} — scroll horizontally`}>
+  {images.map((image) => (
+    <figure class="gallery-item" role="listitem">
+      <div class="device device--sm">
+        <img
+          src={u(image.src)}
+          width="540"
+          height="960"
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="gallery-caption">{image.caption}</figcaption>
+    </figure>
+  ))}
+</div>
