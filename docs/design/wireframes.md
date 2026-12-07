@@ -47,7 +47,7 @@
 │ 04 Honest privacy                                                    │
 ├──────────────────────────────────────────────────────────────────────┤
 │ STUDIO (alt band, 2-col)                                             │
-│ “A small studio in İstanbul.”     [paragraph] [3 facts: apps, cats]  │
+│ “A Solution Labs in Istanbul”     [paragraph] [3 facts: apps, cats]  │
 ├──────────────────────────────────────────────────────────────────────┤
 │ PRIVACY TEASER  “The policy is short. On purpose.”  [Read policy →]  │
 ├──────────────────────────────────────────────────────────────────────┤
