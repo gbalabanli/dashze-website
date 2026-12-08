@@ -792,8 +792,9 @@
 }
 
 .float-chip--games {
+  right: 0;
   bottom: 16%;
-  left: 0;
+  left: auto;
   --chip-color: var(--orange);
 }
 
@@ -1973,8 +1974,9 @@
   }
 
   .float-chip--games {
+    right: -4px;
     bottom: 8%;
-    left: -4px;
+    left: auto;
   }
 
   .trust-inner {

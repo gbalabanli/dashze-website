@@ -175,7 +175,7 @@ Breakpoints: `1100px`, `900px`, `680px`, `420px`.
 
 ## 9. Imagery
 
-- App screenshots are real, uncomposited captures from the app repos.
+- App detail screenshots are real, uncomposited captures from the app repos. The home hero uses illustrated category mockups (business/games/wellbeing) generated from `tool/hero_mocks.html`; they are not claims about shipping apps.
 - Device frames are CSS-only (rounded 28 px, 8 px ink border, subtle shadow).
 - Screenshot corners are clipped by the device frame; never stretch aspect ratio.
 - Decorative gradients use two low-opacity radial blobs (violet + mint), never a full rainbow.

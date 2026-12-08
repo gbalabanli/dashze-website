@@ -16,14 +16,16 @@ structure:
   src/layouts: Base document shell
   src/lib: Site constants and typed app inventory
   src/styles: Tokens, base reset, components
-  public/apps: Real Posture Plus icon and screenshots (read-only copies)
+  public/apps: Real Posture Plus assets + illustrated hero category mockups
   docs: Master plan, phase plans, brand system, content sources, data-safety matrix
   tool/generate_assets.py: Idempotent brand + screenshot asset generator
+  tool/hero_mocks.html: Source for the business/games/wellbeing hero screens
+  tool/capture_hero_mocks.py: Playwright capture for the hero screens
 
 rules:
   - Use "Dashze Labs" as the studio/developer name and "Dashze" as the short brand.
   - Keep app data in src/lib/apps.ts; do not duplicate app facts in pages.
-  - Real screenshots only; never composite fake app UI.
+  - App detail images are real screenshots. Hero category screens are illustrative mockups from tool/hero_mocks.html; do not present them as shipped apps.
   - Concept apps must keep the Concept badge and no store link.
   - No analytics, cookies, external fonts, or client-side tracking.
   - No secrets; Cloudflare tokens stay in the environment.

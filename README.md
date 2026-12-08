@@ -48,6 +48,15 @@ python tool\generate_assets.py
 
 Requires Python 3.12 with Pillow installed.
 
+The home hero uses three illustrated category mock screens. Their source is
+`tool/hero_mocks.html`; capture them with:
+
+```powershell
+python tool\capture_hero_mocks.py
+```
+
+Requires Python Playwright + Pillow.
+
 ## Deploy
 
 Push to `main`; `.github/workflows/deploy.yml` builds with Astro and publishes `dist/` to GitHub

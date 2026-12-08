@@ -1,7 +1,7 @@
 # Dashze Website Master Plan
 
 ## Planning Metadata
-- Last Updated: 2026-12-07
+- Last Updated: 2026-12-08
 - Owner: Dashze Labs
 - Canonical domain: https://dashze.com
 - Planning Horizon: empty folder → Astro static brand site → app pages → Google Play–ready privacy pages → Cloudflare/GitHub Pages launch → optional Turkish localization
@@ -187,3 +187,4 @@ Phases 02 and 03 share the same layout/tokens from Phase 01. Phase 04 depends on
 - 2026-12-07: Cloudflare cutover completed. Removed parked apex A records and leftover Afternic NS records, added GitHub Pages A/AAAA records, and proxied them behind Cloudflare Universal SSL (SSL mode Full, Always Use HTTPS on). `https://dashze.com/` returns 200, `https://www.dashze.com/` returns 301 to the apex, and all 8 routes return 200. GitHub's own certificate was not issued in the launch window; Cloudflare terminates TLS.
 - 2026-12-07: Disabled Cloudflare Email Address Obfuscation, Browser Integrity Check, and Bot Fight Mode because they injected `email-decode.min.js` and a challenge script into the live HTML. Purged the cache; the live page now has only the two JSON-LD scripts. Live Lighthouse: 100/100/100/100.
 - 2026-12-07: Public support address changed to **support@dashze.com** across the site, policies, metadata, and docs; the privacy policy now says “email provider” rather than Cloudflare Email Routing because the zone uses Outlook MX. Repository history rewritten to a single commit authored by **Dashze Labs**; local build caches removed and the Cloudflare cache purged.
+- 2026-12-08: Hero phone contents replaced with illustrated business/games/wellbeing mock screens generated from `tool/hero_mocks.html`; hero eyebrow changed to “A solution lab · Istanbul”; studio heading uses “Dashze Labs — a solution lab in Istanbul”.

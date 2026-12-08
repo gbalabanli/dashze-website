@@ -71,6 +71,19 @@ carry a **Concept** badge. No store links, dates, screenshots, or metrics.
 Replace or remove them when real apps exist. Keep the `Concept` status in `src/lib/apps.ts` so the
 UI never presents them as live.
 
+## 3b. Hero mock screens
+
+The three home hero screens are illustrative UI mockups generated from `tool/hero_mocks.html`:
+
+| Screen | Content | Note |
+| --- | --- | --- |
+| Business | Workspace dashboard, fictional invoice rows, revenue chart | Not a real app capture |
+| Games | Arcade lobby, generic game names, daily challenge | Not a real app capture |
+| Wellbeing | Daily routine, streak, exercise list | Not a real app capture |
+
+They exist to show the three categories in the brand's visual language. They must not be described
+as live app screenshots or used as evidence that those apps exist. The hero visual is `aria-hidden`.
+
 ## 4. Site claims
 
 | Claim | Basis | Notes |
