@@ -57,14 +57,14 @@ for every route: **0 px** on all pages.
 | `/` (local) | **100** | **100** | **100** | **100** |
 | `/privacy/posture-plus/` (local) | **100** | **100** | **100** | **100** |
 | `/apps/posture-plus/` (local) | **99** | **100** | **100** | **100** |
-| `/` (live, Cloudflare edge) | **99** | **100** | **100** | **100** |
+| `/` (live, Cloudflare edge) | **100** | **100** | **100** | **100** |
 
 The first live Lighthouse run scored 86 / 100 / 81 / 100 because Cloudflare injected
 `email-decode.min.js` and a `challenge-platform` script. Email obfuscation, Browser Integrity
 Check, and Bot Fight Mode were disabled; the cache was purged and the live run returned
-100 / 100 / 100 / 100. After the illustrated hero update, the live run scored 99 / 100 / 100 / 100
-(performance 99; a11y/best-practices/SEO 100). The only `<script>` tags on the live page are the two
-JSON-LD blocks.
+100 / 100 / 100 / 100. The first illustrated hero pass scored 99 / 100 / 100 / 100; after the
+WebP/frame polish the live run returned 100 / 100 / 100 / 100. The only `<script>` tags on the live
+page are the two JSON-LD blocks.
 
 Fix applied during QA: `--muted-2` darkened from `#6E7583` to `#667080` to bring 10.5 px
 studio labels from 4.46:1 to a passing contrast ratio.
@@ -91,7 +91,7 @@ studio labels from 4.46:1 to a passing contrast ratio.
 - [x] Live `mailto:support@dashze.com` links restored (email obfuscation off).
 - [x] Live `robots.txt` serves the authored file, with `Sitemap: https://dashze.com/sitemap-index.xml`.
 - [x] Live `sitemap-0.xml` lists the 7 canonical pages.
-- [x] Live Lighthouse on the production domain: 99/100/100/100 after the illustrated hero update.
+- [x] Live Lighthouse on the production domain: 100/100/100/100 after the WebP/frame polish.
 - [ ] Confirm `support@dashze.com` receives mail (Outlook MX is already configured).
 
 ## Pending (Phase 05)
