@@ -47,7 +47,7 @@
 │ 04 Honest privacy                                                    │
 ├──────────────────────────────────────────────────────────────────────┤
 │ STUDIO (alt band, 2-col)                                             │
-│ “A Solution Labs in Istanbul”     [paragraph] [3 facts: apps, cats]  │
+│ “Dashze Labs — a solution lab in Istanbul”   [paragraph] [3 facts]  │
 ├──────────────────────────────────────────────────────────────────────┤
 │ PRIVACY TEASER  “The policy is short. On purpose.”  [Read policy →]  │
 ├──────────────────────────────────────────────────────────────────────┤
