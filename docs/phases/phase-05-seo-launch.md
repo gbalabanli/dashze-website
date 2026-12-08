@@ -102,7 +102,7 @@ Turn the finished local site into a live production site on `https://dashze.com`
 - GitHub repo `<owner>/dashze-website` created (public); Pages enabled with workflow builds; `cname=dashze.com`; runs `47810295285` and `47813867767` green.
 - Cloudflare apex A/AAAA records applied and proxied behind Universal SSL (SSL mode Full); Always Use HTTPS on; `https://dashze.com/` returns 200, `https://www.dashze.com/` returns 301 to the apex, and all 8 routes return 200.
 - GitHub's own Pages certificate was not issued in the launch window, so Cloudflare terminates TLS. The DNS-only + GitHub certificate path is documented as section 3b in the runbook.
-- Live Lighthouse: **100 / 100 / 100 / 100**. Cloudflare email obfuscation, Browser Integrity Check, and Bot Fight Mode were disabled because they injected scripts into the no-JS page; cache purged and re-tested.
+- Live Lighthouse: **99 / 100 / 100 / 100** after the illustrated hero update (performance 99). Cloudflare email obfuscation, Browser Integrity Check, and Bot Fight Mode were disabled because they injected scripts into the no-JS page; cache purged and re-tested.
 - Full evidence in [`../launch/verification.md`](../launch/verification.md).
 
 ### Known Gaps / Deferred Items
