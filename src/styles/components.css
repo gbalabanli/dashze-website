@@ -595,28 +595,37 @@
 
 .device {
   position: relative;
+  overflow: hidden;
   padding: 9px;
   border-radius: 30px;
   background: linear-gradient(160deg, #1c2436, #0b0f1a);
   box-shadow: var(--shadow-lg);
 }
 
+.device::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: 0;
+  border-radius: 21px;
+  background: var(--paper);
+}
+
+.device picture,
+.device img {
+  position: relative;
+  z-index: 1;
+}
+
+.device picture {
+  display: block;
+}
+
 .device img {
   width: 100%;
   height: auto;
-  border-radius: 22px;
-}
-
-.device::after {
-  content: '';
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  width: 32%;
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.16);
-  transform: translateX(-50%);
+  border-radius: 21px;
+  background: var(--paper);
 }
 
 .device--sm {
@@ -624,12 +633,13 @@
   border-radius: 22px;
 }
 
-.device--sm img {
+.device--sm::before {
+  inset: 6px;
   border-radius: 16px;
 }
 
-.device--sm::after {
-  display: none;
+.device--sm img {
+  border-radius: 16px;
 }
 
 /* ---------- Hero ---------- */
@@ -746,7 +756,7 @@
 .hero-devices .device--left {
   width: 32%;
   max-width: 188px;
-  transform: rotate(-8deg) translateX(9%);
+  transform: rotate(-8deg) translateX(4%);
 }
 
 .hero-devices .device--main {
@@ -759,7 +769,7 @@
 .hero-devices .device--right {
   width: 32%;
   max-width: 188px;
-  transform: rotate(8deg) translateX(-9%);
+  transform: rotate(8deg) translateX(-4%);
 }
 
 .float-chip {
@@ -1395,6 +1405,11 @@
 .gallery-item .device {
   border-radius: 26px;
   padding: 7px;
+}
+
+.gallery-item .device::before {
+  inset: 7px;
+  border-radius: 19px;
 }
 
 .gallery-item .device img {

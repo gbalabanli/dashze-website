@@ -73,7 +73,7 @@ UI never presents them as live.
 
 ## 3b. Hero mock screens
 
-The three home hero screens are illustrative UI mockups generated from `tool/hero_mocks.html`:
+The three home hero screens are illustrative UI mockups generated from `tool/hero_illustrated.html`:
 
 | Screen | Content | Note |
 | --- | --- | --- |

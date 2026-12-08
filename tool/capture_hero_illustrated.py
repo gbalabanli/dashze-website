@@ -3,8 +3,13 @@
 Requires Python Playwright + Pillow:
     python tool/capture_hero_illustrated.py
 
-Renders `tool/hero_illustrated.html` at 2x and saves 540x960 JPEGs to
-`public/apps/hero-illustrated/`. These are preview assets until approved.
+Renders `tool/hero_illustrated.html` at 2x and saves:
+- `slug.webp` (540x960, quality 92)
+- `slug@2x.webp` (1080x1920, quality 90)
+- `slug.jpg` (540x960, quality 90, fallback)
+
+The hero serves the WebP pair with a JPEG fallback and `decoding="sync"` so the
+rotated frames never flash black.
 """
 
 from __future__ import annotations
@@ -37,11 +42,21 @@ def main() -> None:
             page.locator(f"#{slug}").screenshot(path=str(source))
 
             image = Image.open(source).convert("RGB")
+            retina = OUT / f"{slug}@2x.webp"
+            image.save(retina, "WEBP", quality=90, method=6)
+
             image = image.resize((540, 960), Image.Resampling.LANCZOS)
-            target = OUT / f"{slug}.jpg"
-            image.save(target, "JPEG", quality=86, optimize=True, progressive=True)
+            webp = OUT / f"{slug}.webp"
+            image.save(webp, "WEBP", quality=92, method=6)
+
+            fallback = OUT / f"{slug}.jpg"
+            image.save(fallback, "JPEG", quality=90, optimize=True, progressive=True)
             source.unlink()
-            print(f"{target.relative_to(ROOT)}  {target.stat().st_size:,} bytes")
+            print(
+                f"{webp.relative_to(ROOT)}  {webp.stat().st_size:,} bytes · "
+                f"{retina.relative_to(ROOT)}  {retina.stat().st_size:,} bytes · "
+                f"{fallback.relative_to(ROOT)}  {fallback.stat().st_size:,} bytes"
+            )
 
         browser.close()
 

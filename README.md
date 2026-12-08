@@ -49,13 +49,14 @@ python tool\generate_assets.py
 Requires Python 3.12 with Pillow installed.
 
 The home hero uses three illustrated category mock screens. Their source is
-`tool/hero_mocks.html`; capture them with:
+`tool/hero_illustrated.html`; capture them with:
 
 ```powershell
-python tool\capture_hero_mocks.py
+python tool\capture_hero_illustrated.py
 ```
 
-Requires Python Playwright + Pillow.
+Requires Python Playwright + Pillow. The script writes WebP 1x/2x files plus a JPEG fallback;
+the hero uses `decoding="sync"` so the rotated phones never flash.
 
 ## Deploy
 

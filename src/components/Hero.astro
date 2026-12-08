@@ -24,34 +24,55 @@ import { u } from '../lib/site';
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-devices">
         <div class="device device--left">
-          <img
-            src={u('/apps/hero-illustrated/business.jpg')}
-            width="540"
-            height="960"
-            alt=""
-            loading="eager"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${u('/apps/hero-illustrated/business.webp')} 1x, ${u('/apps/hero-illustrated/business@2x.webp')} 2x`}
+            />
+            <img
+              src={u('/apps/hero-illustrated/business.jpg')}
+              fetchpriority="high"
+              width="540"
+              height="960"
+              alt=""
+              loading="eager"
+              decoding="sync"
+            />
+          </picture>
         </div>
         <div class="device device--main">
-          <img
-            src={u('/apps/hero-illustrated/wellbeing.jpg')}
-            width="540"
-            height="960"
-            alt=""
-            loading="eager"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${u('/apps/hero-illustrated/wellbeing.webp')} 1x, ${u('/apps/hero-illustrated/wellbeing@2x.webp')} 2x`}
+            />
+            <img
+              src={u('/apps/hero-illustrated/wellbeing.jpg')}
+              width="540"
+              height="960"
+              alt=""
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
         <div class="device device--right">
-          <img
-            src={u('/apps/hero-illustrated/games.jpg')}
-            width="540"
-            height="960"
-            alt=""
-            loading="eager"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${u('/apps/hero-illustrated/games.webp')} 1x, ${u('/apps/hero-illustrated/games@2x.webp')} 2x`}
+            />
+            <img
+              src={u('/apps/hero-illustrated/games.jpg')}
+              fetchpriority="high"
+              width="540"
+              height="960"
+              alt=""
+              loading="eager"
+              decoding="sync"
+            />
+          </picture>
         </div>
       </div>
       <span class="float-chip float-chip--fitness">Wellbeing</span>

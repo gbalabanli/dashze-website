@@ -73,7 +73,8 @@ Define the Dashze visual identity and ship the complete landing page: a calm, cr
 - Brand system documented (`docs/design/brand-system.md`) and implemented as tokens: paper/ink surfaces, violet primary, category accents (blue/orange/mint).
 - Generated mark (rounded violet tile + three white dashes), favicon SVG/PNG, apple-touch icon, 1200×630 OG image.
 - Home page sections shipped in order: hero with device collage, trust strip, featured Posture Plus card, three category cards, six-card catalogue (five apps + workshop card), four principles, studio note, privacy teaser, six-question FAQ, dark contact CTA, five-column footer.
-- Hero eyebrow is “A solution lab · Istanbul”. The three hero phone contents are illustrated business/games/wellbeing mockups from `tool/hero_mocks.html` (not real app captures); the featured Posture Plus card still uses a real screenshot.
+- Hero eyebrow is “A solution lab · Istanbul”. The three hero phone contents are illustrated business/games/wellbeing mockups from `tool/hero_illustrated.html` (not real app captures); the featured Posture Plus card still uses a real screenshot.
+- Hero polish: removed the notch slit, fixed concentric frame/image radii and added a paper screen placeholder, reduced fan overlap, removed tiny nav labels, enlarged the lede/CTA text, and switched the screens to WebP 1x/2x with a JPEG fallback plus `decoding="sync"`.
 - Mobile nav uses native `<details>`; no client JS.
 - Responsive verified at 1440, 1024, 433, 390, and 360 px; 0 horizontal overflow.
 - Lighthouse home: **100 / 100 / 100 / 100**.

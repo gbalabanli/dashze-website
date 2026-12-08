@@ -175,7 +175,9 @@ Breakpoints: `1100px`, `900px`, `680px`, `420px`.
 
 ## 9. Imagery
 
-- App detail screenshots are real, uncomposited captures from the app repos. The home hero uses illustrated category mockups (business/games/wellbeing) generated from `tool/hero_mocks.html`; they are not claims about shipping apps.
+- App detail screenshots are real, uncomposited captures from the app repos. The home hero uses illustrated category mockups (business/games/wellbeing) generated from `tool/hero_illustrated.html`; they are not claims about shipping apps.
+- Hero screens are captured at 2x and served as WebP 1x/2x with a JPEG fallback, `decoding="sync"`, and `fetchpriority="high"`. The frame has no notch line, uses concentric radii (30/21 px), and a paper-coloured screen placeholder so lazy images never flash black.
+- Google Play screenshots should be a separate 1080×1920 export with large marketing copy and safe margins; do not reuse the small hero UI mockups as store screenshots.
 - Device frames are CSS-only (rounded 28 px, 8 px ink border, subtle shadow).
 - Screenshot corners are clipped by the device frame; never stretch aspect ratio.
 - Decorative gradients use two low-opacity radial blobs (violet + mint), never a full rainbow.
