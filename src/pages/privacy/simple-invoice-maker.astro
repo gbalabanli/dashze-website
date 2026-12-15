@@ -15,7 +15,6 @@ const toc = [
   { id: 'retention-deletion', label: '10. Data retention and deletion' },
   { id: 'changes', label: '11. Changes' },
   { id: 'contact', label: '12. Contact' },
-  { id: 'turkce-ozet', label: 'Türkçe özet' },
 ];
 
 const app = {
@@ -241,21 +240,5 @@ const app = {
     <strong>Dashze Labs</strong><br />
     {ADDRESS}<br />
     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-  </p>
-
-  <h2 id="turkce-ozet">Türkçe özet</h2>
-  <p>
-    Billing &amp; Simple Invoice Maker çevrimdışı bir fatura uygulamasıdır; fatura içeriğiniz,
-    müşteri bilgileriniz, işletme profiliniz ve uygulama tercihleriniz cihazınızda kalır ve
-    uygulama tarafından yüklenmez, eşitlenmez veya yedeklenmez. Uygulama, kullanımı anlamak ve
-    çökmeleri teşhis etmek için Firebase Analytics ve Firebase Crashlytics ile temel kullanım,
-    tanılama, cihaz ve kurulum bilgilerini (Android'de mevcut olduğunda reklam kimliğini de
-    içerebilir) toplar; bu veriler reklam veya profilleme için kullanılmaz ve satılmaz. Fatura
-    metni, tutarlar, müşteri adları, vergi kimlikleri ve ödeme bilgileri Firebase'e veya herhangi
-    bir sunucuya gönderilmez. Yerel verilerinizi silmek için Android Ayarlar → Uygulamalar →
-    Billing &amp; Simple Invoice Maker → Depolama → Verileri temizle yolunu kullanabilir veya
-    uygulamayı kaldırabilirsiniz. Kurulumunuzla ilişkili telemetri verilerinin silinmesini talep
-    etmek veya sorularınız için
-    <a href={`mailto:${EMAIL}`}>{EMAIL}</a> adresine yazabilirsiniz.
   </p>
 </LegalLayout>
