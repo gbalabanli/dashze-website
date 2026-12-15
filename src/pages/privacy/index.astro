@@ -27,23 +27,30 @@ const toc = [
 
 <LegalLayout
   title="Privacy Policy"
-  description="How Dashze Labs handles data for Posture Plus and dashze.com: local-first storage, optional YouTube playback, no ads, and no sale of personal data."
+  description="How Dashze Labs handles data for Posture Plus, Billing & Simple Invoice Maker, and dashze.com: local-first storage, Firebase telemetry for the invoice app, optional YouTube playback for Posture Plus, no ads, and no sale of personal data."
   canonicalPath="/privacy/"
-  effective="7 December 2026"
-  reviewed="7 December 2026"
+  effective="15 December 2026"
+  reviewed="15 December 2026"
+  effectiveIso="2026-12-15"
+  reviewedIso="2026-12-15"
   toc={toc}
   badge="Legal"
 >
   <Fragment slot="lede">
     One policy for the studio and its apps. Posture Plus keeps your progress on your phone; the
-    only off-device path is optional YouTube playback. This site sets no cookies.
+    only off-device path is optional YouTube playback. Billing &amp; Simple Invoice Maker keeps
+    invoices, client details, and your business profile on your device and sends only Firebase
+    Analytics and Crashlytics telemetry. This site sets no cookies.
   </Fragment>
 
   <div class="callout">
     <p>
       <strong>No accounts. No ads. Local-first by default.</strong> Dashze Labs does not sell
       personal data. Posture Plus keeps routine progress on your device; the only third-party
-      processing is the optional YouTube player used for exercise videos.
+      processing is the optional YouTube player used for exercise videos. Billing &amp; Simple
+      Invoice Maker keeps invoices, client details, and business profile on your device; Google
+      Firebase Analytics and Crashlytics process usage and diagnostic telemetry only, not invoice
+      content.
     </p>
   </div>
 
@@ -65,12 +72,18 @@ const toc = [
   <h2 id="short-version">2. The short version</h2>
   <ul>
     <li>There are no Dashze Labs accounts, sign-ups, or cloud profiles.</li>
-    <li>Posture Plus has no ads, no analytics SDK, and no developer backend.</li>
+    <li>Posture Plus has no ads, no analytics SDK, no crash-reporting SDK, and no developer backend.</li>
     <li>Routine selections, completion records, streaks, and settings stay in app-private storage.</li>
     <li>Dashze Labs does not receive or store that data.</li>
     <li>
       Some exercises use an embedded YouTube player. If you play a video, Google may process
       playback and device data under its own policy. The written guide works without video.
+    </li>
+    <li>
+      Billing &amp; Simple Invoice Maker keeps invoices, client details, business profile, and
+      preferences on your device. It uses Firebase Analytics and Firebase Crashlytics to send
+      basic usage, diagnostic, device, and installation data to Google for diagnostics, not
+      advertising; invoice content is never sent.
     </li>
     <li>We do not sell personal data or share it for advertising.</li>
     <li>This website sets no cookies and loads no analytics or tracking scripts.</li>
@@ -95,6 +108,15 @@ const toc = [
           <td><a href={u('/privacy/posture-plus/')}>Posture Plus policy</a></td>
         </tr>
         <tr>
+          <td><strong>Billing &amp; Simple Invoice Maker</strong></td>
+          <td><code>com.estimate.receipt.generator</code></td>
+          <td>
+            Firebase Analytics/Crashlytics telemetry only; invoice content, client details, and
+            profile stay on device.
+          </td>
+          <td><a href={u('/privacy/simple-invoice-maker/')}>Invoice app policy</a></td>
+        </tr>
+        <tr>
           <td>Future Dashze Labs apps</td>
           <td>—</td>
           <td>Documented here before release.</td>
@@ -104,15 +126,20 @@ const toc = [
     </table>
   </div>
   <p>
-    Posture Plus has a standalone policy with the full detail. If the summary here ever conflicts
-    with that page, the standalone policy controls.
+    Each app has a standalone policy with the full detail:
+    <a href={u('/privacy/posture-plus/')}>Posture Plus</a> and
+    <a href={u('/privacy/simple-invoice-maker/')}>Billing &amp; Simple Invoice Maker</a>. If the
+    summary here ever conflicts with a standalone policy, that standalone policy controls.
   </p>
 
   <h2 id="on-device">4. What stays on your device</h2>
   <p>
-    Posture Plus stores the data it needs to work in the app's private storage. Android keeps this
-    storage separate from other apps. Dashze Labs does not have a server that receives it.
+    Both apps store the data they need to work in local app storage on your device. Android keeps
+    this storage separate from other apps. Dashze Labs does not have a server that receives invoice
+    content, client details, business profiles, or routine progress.
   </p>
+
+  <h3>Posture Plus</h3>
   <ul>
     <li>selected routine and saved routines;</li>
     <li>completion records, streak, total minutes, weekly days, and history;</li>
@@ -124,10 +151,28 @@ const toc = [
     There is no cloud copy to delete.
   </p>
 
+  <h3>Billing &amp; Simple Invoice Maker</h3>
+  <ul>
+    <li>
+      business profile: business name, address, city, state/postal code, country, email, phone,
+      website, tax identifiers, and payment details you choose to enter;
+    </li>
+    <li>
+      invoices: invoice number, dates, client name, line items, amounts, tax rate, currency, notes,
+      and status;
+    </li>
+    <li>app preferences: selected region and first-run completion flag;</li>
+    <li>invoice counters used for sequential numbering.</li>
+  </ul>
+  <p>
+    This data is not uploaded, synced, or backed up by the app. Clearing the app's data in Android
+    Settings or uninstalling the app deletes it permanently.
+  </p>
+
   <h2 id="information-we-collect">5. Information we collect</h2>
   <p>
-    We collect information in only the situations below. For Posture Plus, that means the optional
-    YouTube player and any email you choose to send us.
+    We collect information in only the situations below: telemetry from Billing &amp; Simple Invoice
+    Maker, the optional YouTube player in Posture Plus, and any email you choose to send us.
   </p>
 
   <h3>Posture Plus</h3>
@@ -135,6 +180,32 @@ const toc = [
     Dashze Labs does not collect or receive personal data from Posture Plus. The app has no
     analytics SDK, no advertising SDK, no crash-reporting SDK, no account system, and no developer
     backend. Routine progress stays on your device.
+  </p>
+
+  <h3>Billing &amp; Simple Invoice Maker</h3>
+  <p>
+    We do not collect your invoices, client details, business profile, or contact data from the
+    app. To keep the app reliable, it uses Google Firebase services:
+  </p>
+  <ul>
+    <li>
+      <strong>Firebase Analytics</strong> — records basic app usage events (for example, app
+      opens), app version, device model and operating system, language/region setting, and a
+      Firebase installation/device identifier. On Android this may include the advertising
+      identifier where available.
+    </li>
+    <li>
+      <strong>Firebase Crashlytics</strong> — if the app crashes or hits a handled error, collects
+      crash stack traces, device state, app version, operating system version, and diagnostic
+      breadcrumbs (for example, "App launched").
+    </li>
+  </ul>
+  <p>
+    We do not use this data for advertising or profiling, and we do not sell data. Invoice text,
+    amounts, client names, tax IDs, and payment details are never sent to Firebase or any server.
+    See the
+    <a href={u('/privacy/simple-invoice-maker/')}>Billing &amp; Simple Invoice Maker policy</a>
+    for the full detail.
   </p>
 
   <h3>Video playback and YouTube</h3>
@@ -174,6 +245,11 @@ const toc = [
     Completion history is part of your routine progress, but it stays on your device and is not
     transmitted to Dashze Labs or anyone else. It is not a medical record.
   </p>
+  <p>
+    Billing &amp; Simple Invoice Maker requests no runtime permissions either and does not collect
+    your invoices, client details, business profile, or contact data. The usage and diagnostic data
+    described in section 5 is collected through Firebase Analytics and Firebase Crashlytics.
+  </p>
 
   <h2 id="how-we-use">7. How we use information</h2>
   <ul>
@@ -183,8 +259,10 @@ const toc = [
     <li>to comply with applicable law and protect legal rights.</li>
   </ul>
   <p>
-    On-device data is used only to run the app: show your routine, track completion, and display
-    progress. We do not use information for advertising, profiling, or automated decision-making.
+    On-device data is used only to run the app: show your routine and progress in Posture Plus, or
+    create, calculate, number, and export invoices in Billing &amp; Simple Invoice Maker. Firebase
+    Analytics and Crashlytics data from the invoice app is used to understand app usage and diagnose
+    crashes. We do not use information for advertising, profiling, or automated decision-making.
   </p>
 
   <h2 id="legal-bases">8. Legal bases</h2>
@@ -194,7 +272,7 @@ const toc = [
   </p>
   <ul>
     <li><strong>Consent</strong> — for loading a YouTube video when you choose to play one. You can withdraw consent by not starting the video.</li>
-    <li><strong>Legitimate interests</strong> — for support, security, and keeping the apps and website reliable. This interest does not override your rights.</li>
+    <li><strong>Legitimate interests</strong> — for support, security, app usage analytics and crash diagnostics, and keeping the apps and website reliable. This interest does not override your rights.</li>
     <li><strong>Legal obligation</strong> — where we must keep or disclose information to comply with the law.</li>
   </ul>
 
@@ -205,8 +283,14 @@ const toc = [
   </p>
   <ul>
     <li>
-      <strong>Google LLC (YouTube)</strong> — provides the embedded video player. Google handles
-      playback under its own policy. See
+      <strong>Google LLC (Firebase)</strong> — provides Firebase Analytics and Firebase Crashlytics
+      for Billing &amp; Simple Invoice Maker, processing usage analytics and crash diagnostics under
+      its own policy. See
+      <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's Firebase privacy information</a>.
+    </li>
+    <li>
+      <strong>Google LLC (YouTube)</strong> — provides the embedded video player in Posture Plus.
+      Google handles playback under its own policy. See
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.
     </li>
     <li>
@@ -232,7 +316,14 @@ const toc = [
   <h2 id="retention">10. Retention</h2>
   <ul>
     <li>On-device app data remains until you clear the app's storage or uninstall the app.</li>
-    <li>Dashze Labs does not hold a server-side copy of your routine progress.</li>
+    <li>
+      Dashze Labs does not hold a server-side copy of your routine progress, invoices, client
+      details, or business profile.
+    </li>
+    <li>
+      Firebase Analytics and Crashlytics telemetry from Billing &amp; Simple Invoice Maker is
+      retained by Google according to Firebase's retention settings.
+    </li>
     <li>Support emails are kept for up to 24 months, so we can follow up on the same issue.</li>
     <li>YouTube playback data is retained by Google under its own policy.</li>
     <li>Server logs held by GitHub and Cloudflare are retained under their own policies.</li>
@@ -269,14 +360,17 @@ const toc = [
     <strong>Data deletion request</strong> and the app name.
   </p>
   <p>
-    Because there are no accounts, we cannot look you up by name. For a Posture Plus request, we
-    will usually point you to the local data controls, because Dashze Labs does not hold a
-    server-side copy. We confirm what we can within 30 days.
+    Because there are no accounts, we cannot look you up by name. For a Posture Plus or Billing
+    &amp; Simple Invoice Maker request, we will usually point you to the local data controls,
+    because Dashze Labs does not hold a server-side copy. For the invoice app, you can ask us to
+    request deletion of telemetry associated with your app installation through Google Firebase. We
+    confirm what we can within 30 days.
   </p>
   <p>
     For data stored only on your device, open Android Settings → Apps → the app → Storage and
     choose <strong>Clear data</strong>, or uninstall the app. That removes the local records
-    immediately. For YouTube data, use Google's privacy controls.
+    immediately. For YouTube data, use Google's privacy controls; for Android advertising
+    identifier controls, use your Android settings.
   </p>
 
   <h2 id="children">13. Children</h2>
@@ -289,18 +383,21 @@ const toc = [
 
   <h2 id="transfers">14. International transfers</h2>
   <p>
-    Google, GitHub, and Cloudflare may process data outside Türkiye and the EEA, for example in the
-    United States, as part of providing their services. Where the law requires it, these transfers
-    are covered by the European Commission's standard contractual clauses or another approved
-    safeguard. You can ask us for more detail about the safeguards we rely on.
+    Google (including Firebase Analytics and Crashlytics telemetry from Billing &amp; Simple
+    Invoice Maker and YouTube playback in Posture Plus), GitHub, and Cloudflare may process data
+    outside Türkiye and the EEA, for example in the United States, as part of providing their
+    services. Where the law requires it, these transfers are covered by the European Commission's
+    standard contractual clauses or another approved safeguard. You can ask us for more detail
+    about the safeguards we rely on.
   </p>
 
   <h2 id="security">15. Security</h2>
   <p>
-    Data sent from the apps and from this website travels over HTTPS, so it is encrypted in transit.
-    Posture Plus stores routine data in app-private storage protected by the Android app sandbox.
-    Dashze Labs does not operate a backend that stores your progress, so there is no server-side
-    copy to breach.
+    Data sent from the apps and from this website travels over HTTPS/TLS, so it is encrypted in
+    transit. Posture Plus stores routine data and Billing &amp; Simple Invoice Maker stores
+    invoices, client details, business profile, and preferences in local app storage protected by
+    the Android app sandbox. Dashze Labs does not operate a backend that stores your routine
+    progress or invoice content, so there is no server-side copy to breach.
   </p>
   <p>
     No system is perfectly secure, but we keep the data we hold to a minimum so that any problem
@@ -337,7 +434,10 @@ const toc = [
   <p>
     Dashze Labs, İstanbul merkezli bağımsız bir uygulama stüdyosudur. Uygulamalarımızda hesap
     açmanız gerekmez ve reklam gösterilmez. Posture Plus'ta ilerlemeniz cihazınızda kalır; yalnızca
-    isteğe bağlı YouTube videoları Google'a veri gönderebilir. Verilerinizi satmıyoruz. Bu site
-    çerez kullanmaz. Sorularınız için <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+    isteğe bağlı YouTube videoları Google'a veri gönderebilir. Billing &amp; Simple Invoice Maker'da
+    fatura içeriğiniz, müşteri bilgileriniz ve işletme profiliniz cihazınızda kalır; uygulama
+    yalnızca kullanım ve tanılama için Firebase Analytics ve Firebase Crashlytics telemetrisi
+    gönderir. Verilerinizi satmıyoruz. Bu site çerez kullanmaz. Sorularınız için
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
   </p>
 </LegalLayout>

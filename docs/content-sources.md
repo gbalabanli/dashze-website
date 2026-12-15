@@ -3,7 +3,7 @@
 > Every factual claim on dashze.com must trace to a source here. Update this file in the same
 > change that alters a claim. Placeholders are explicitly marked and must be resolved before launch.
 
-Last reviewed: 2026-12-07
+Last reviewed: 2026-12-15
 
 ## 1. Brand & legal
 
@@ -56,6 +56,32 @@ Last reviewed: 2026-12-07
 > `tool/generate_assets.py` converts the PNG captures to 540×960 progressive JPEGs (quality 82)
 > so the app pages stay light. The original Play-pack PNGs remain untouched in the app repo.
 
+## 2b. Billing & Simple Invoice Maker
+
+| Claim | Value | Source |
+| --- | --- | --- |
+| Display name (Play) | Billing & Simple Invoice Maker (published on Google Play as Proforma Invoice Maker) | `InvoiceAppMVP_v1/store/privacy-policy.md`; app listing context |
+| Package | `com.estimate.receipt.generator` | `InvoiceAppMVP_v1/store/privacy-policy.md`; `app.json` |
+| Policy effective date | 15 December 2026 | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Standalone policy URL | `https://dashze.com/privacy/simple-invoice-maker/` | This site |
+| Policy source | Migrated from `InvoiceAppMVP_v1/store/privacy-policy.md` (HTML copy: `store/hosting/privacy-policy.html`) | InvoiceApp repo |
+| Contact email | support@dashze.com | Replaced the InvoiceApp source Gmail contact with the studio mailbox per studio decision |
+| Local storage | Business profile, invoices, app preferences, sequential numbering counters, in app local storage; not uploaded, synced, or backed up by the app | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Telemetry | Firebase Analytics (usage events, app/device/OS info, language/region, installation/device identifier, may include Android advertising identifier where available) and Firebase Crashlytics (crash traces, device state, app/OS version, diagnostic breadcrumbs) | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| No invoice content to servers | Invoice text, amounts, client names, tax IDs, and payment details are never sent to Firebase or any server | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Advertising / sale | Telemetry not used for advertising or profiling; no sale of data; no ad networks or data brokers | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Third party | Google Firebase (Google Analytics for Firebase and Firebase Crashlytics); HTTPS/TLS; https://firebase.google.com/support/privacy | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Permissions | No runtime permissions; Android network permission only for Firebase Analytics/Crashlytics transmission | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Offline behavior | Invoice creation, calculation, and PDF export work without a network connection | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Printing/sharing | Generated HTML handed to device browser or OS print/save dialog; app does not send the document | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Region/language | Device region/language preselects Canada (default), US, UK, Germany, or France; unsupported locales fall back to Canada English (`en-CA`); override in Settings | `InvoiceAppMVP_v1/store/privacy-policy.md`; `InvoiceAppMVP_v1/AGENTS.md` |
+| Children | Business tool, not directed to children | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+
+### Billing & Simple Invoice Maker assets
+| Asset | Destination | Source |
+| --- | --- | --- |
+| 512 icon | `public/apps/simple-invoice-maker/icon.png` | `InvoiceAppMVP_v1/store/assets/icon-512.png` |
+
 ## 3. Concept apps (placeholders)
 
 These are working names for the landing page. They are **not** announced products and must always
@@ -88,9 +114,9 @@ as live app screenshots or used as evidence that those apps exist. The hero visu
 
 | Claim | Basis | Notes |
 | --- | --- | --- |
-| “No ad SDKs” | Posture Plus has no ads or ad SDK | True for the current app; keep it true or update the line |
+| “No ad SDKs” | Neither Posture Plus nor Billing & Simple Invoice Maker bundles ads or an ad SDK | True for current apps; keep it true or update the line |
 | “No account walls” | Posture Plus has no accounts | True |
-| “Local-first by default” | Posture Plus is local-only | True with the documented YouTube exception |
+| “Local-first by default” | App content stays on device in both apps | True with documented exceptions: Posture Plus optional YouTube playback and Billing & Simple Invoice Maker Firebase telemetry |
 | “No cookies, no trackers” (site) | This site ships no analytics/JS | Keep true; do not add analytics without updating the policy |
 | “Built in İstanbul” | Studio location | True |
 | “Independent studio” | Owner-operated | True |

@@ -20,6 +20,8 @@ export interface Props {
   kicker?: string;
   effective: string;
   reviewed: string;
+  effectiveIso?: string;
+  reviewedIso?: string;
   toc: TocItem[];
   app?: PolicyApp;
   sectionLabel?: string;
@@ -34,6 +36,8 @@ const {
   kicker = 'Legal',
   effective,
   reviewed,
+  effectiveIso = '2026-12-07',
+  reviewedIso = '2026-12-07',
   toc,
   app,
   sectionLabel = 'Privacy',
@@ -60,8 +64,8 @@ const policyUrl = absoluteUrl(canonicalPath);
       <p class="lede"><slot name="lede" /></p>
 
       <div class="legal-meta">
-        <span>Effective: <time datetime="2026-12-07">{effective}</time></span>
-        <span>Last reviewed: <time datetime="2026-12-07">{reviewed}</time></span>
+        <span>Effective: <time datetime={effectiveIso}>{effective}</time></span>
+        <span>Last reviewed: <time datetime={reviewedIso}>{reviewed}</time></span>
         <span>{sectionLabel} · Dashze</span>
       </div>
     </div>
