@@ -82,6 +82,36 @@ Last reviewed: 2026-12-15
 | --- | --- | --- |
 | 512 icon | `public/apps/simple-invoice-maker/icon.png` | `InvoiceAppMVP_v1/store/assets/icon-512.png` |
 
+## 2c. MileLog AI
+
+| Claim | Value | Source |
+| --- | --- | --- |
+| Display name | MileLog AI | `MillageTrackerApp/store-assets/listing.md`; `AGENTS.md` |
+| Package | `com.milelog.ai` (pending final package-name decision before first Play upload; update policy, terms, and Play Console if changed) | `MillageTrackerApp/app.json`; owner decision pending |
+| Version documented | 0.2.3 (versionCode 4) | `MillageTrackerApp/app.json`; `docs/GOOGLE_PLAY_RELEASE.md` |
+| Categories / tabs | Drives, Reports, Settings; 3 tabs | `MillageTrackerApp/app/(tabs)/`; `AGENTS.md` |
+| Free plan | 11 drive creations per local calendar month, device-local counter, reset each local month, deleting a drive does not refund a slot | `MillageTrackerApp/AGENTS.md`; `lib/quota.ts` |
+| Pro subscription | $11.00/month or $117.99/year (about $9.83/month; “Save 11%” badge); auto-renewing Google Play Billing; 3-day free trial only when Google Play shows an offer on both plans | `MillageTrackerApp/AGENTS.md`; `store-assets/listing.md`; `app/paywall.tsx` |
+| Local storage | Trips, vehicles, settings, geocode cache, device-local monthly usage counter, local subscription snapshot (product ID, active flag, expiry, source, last checked); no account, no developer backend | `MillageTrackerApp/store-assets/legal/privacy-policy.html`; `types/trip.ts`; `store/` |
+| Location | Optional foreground location permission may be requested at onboarding; 0.2.3 does not read or use location to log drives, Map route is locked/disabled, logging is manual by title + distance; no background location, activity recognition, or boot permissions; no auto-detection shipped | `MillageTrackerApp/app.json`; `store-assets/legal/privacy-policy.html`; `docs/MVP_SPEC.md` |
+| Telemetry | Native builds: Firebase Analytics + Crashlytics (`@react-native-firebase`) — events `app_opened`, `drive_created`, `quota_limit_reached`, `paywall_viewed`, `drive_classified`; no addresses, business-purpose text, tags, or trip content; may process Android advertising ID where available; web builds use no-op telemetry adapter | `MillageTrackerApp/lib/telemetry.native.ts`; `store-assets/legal/privacy-policy.html`; `store-assets/data-safety.md` |
+| Payments | Google Play Billing processes MileLog Pro subscriptions; app receives entitlement/product status only, never card details | `MillageTrackerApp/app/paywall.tsx`; `store-assets/legal/privacy-policy.html` |
+| Exports | Range-scoped PDF Audit Log and CSV generated on device and shared through OS share sheet; JSON deferred | `MillageTrackerApp/AGENTS.md`; `store-assets/legal/privacy-policy.html` |
+| Ads / sale | No ads, no ad networks or data brokers, no sale of personal data | `MillageTrackerApp/AGENTS.md`; `store-assets/legal/privacy-policy.html` |
+| Tax disclaimer | Recordkeeping/calculation tool; not tax, legal, or accounting advice; not affiliated with the IRS or Google; 2026 IRS business rate $0.76/mile is a US reference | `MillageTrackerApp/store-assets/legal/terms-of-service.html`; `constants/theme.ts` (`IRSRates`) |
+| Target audience | Adults; target audience 18 and over in Google Play; not directed to children under 13 | `MillageTrackerApp/store-assets/legal/privacy-policy.html`; Play Console App content |
+| Policy effective date | 17 December 2026 | `MillageTrackerApp/store-assets/legal/*.html`; this site |
+| Standalone policy URL | `https://dashze.com/privacy/milelog-ai/` | This site |
+| Standalone terms URL | `https://dashze.com/terms/milelog-ai/` | This site |
+| Data deletion steps | `https://dashze.com/support/#data-deletion` | This site |
+| Policy source | Migrated from `MillageTrackerApp/store-assets/legal/privacy-policy.html` and `terms-of-service.html` into `src/pages/privacy/milelog-ai.astro` and `src/pages/terms/milelog-ai.astro` | `MillageTrackerApp/store-assets/legal/` |
+| Contact email | support@dashze.com (studio mailbox; responses within 2 business days) | Studio policy; `MillageTrackerApp/store-assets/legal/` |
+
+### MileLog AI assets
+| Asset | Destination | Source |
+| --- | --- | --- |
+| 512 icon | `public/apps/milelog-ai/icon.png` | `MillageTrackerApp/store-assets/graphics/icon-512.png` |
+
 ## 3. Concept apps (placeholders)
 
 These are working names for the landing page. They are **not** announced products and must always
@@ -114,9 +144,9 @@ as live app screenshots or used as evidence that those apps exist. The hero visu
 
 | Claim | Basis | Notes |
 | --- | --- | --- |
-| “No ad SDKs” | Neither Posture Plus nor Billing & Simple Invoice Maker bundles ads or an ad SDK | True for current apps; keep it true or update the line |
-| “No account walls” | Posture Plus has no accounts | True |
-| “Local-first by default” | App content stays on device in both apps | True with documented exceptions: Posture Plus optional YouTube playback and Billing & Simple Invoice Maker Firebase telemetry |
+| “No ad SDKs” | Posture Plus, Billing & Simple Invoice Maker, and MileLog AI bundle no ads or ad SDK | True for current apps; keep it true or update the line |
+| “No account walls” | Posture Plus, Billing & Simple Invoice Maker, and MileLog AI have no accounts | True |
+| “Local-first by default” | App content stays on device in all three apps | True with documented exceptions: Posture Plus optional YouTube playback and Billing & Simple Invoice Maker + MileLog AI Firebase telemetry |
 | “No cookies, no trackers” (site) | This site ships no analytics/JS | Keep true; do not add analytics without updating the policy |
 | “Built in İstanbul” | Studio location | True |
 | “Independent studio” | Owner-operated | True |

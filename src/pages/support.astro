@@ -13,11 +13,11 @@ const faqItems = [
   },
   {
     q: 'Can you restore my progress?',
-    a: 'No. Posture Plus keeps progress on your device, and there is no cloud backup. If you cleared app data or uninstalled the app, the records are gone.',
+    a: 'No. Posture Plus keeps progress on your device and MileLog AI keeps trips, vehicles, and settings on your device; there is no cloud backup. If you cleared app data or uninstalled the app, the local records are gone, and uninstalling does not cancel a MileLog Pro subscription.',
   },
   {
     q: 'Do you collect analytics?',
-    a: 'Posture Plus does not include an analytics SDK. Billing & Simple Invoice Maker uses Firebase Analytics and Crashlytics for usage and crash diagnostics, documented in its standalone privacy policy. Any other app that adds diagnostics will document it in a policy before release.',
+    a: 'Posture Plus does not include an analytics SDK. Billing & Simple Invoice Maker and MileLog AI use Firebase Analytics and Crashlytics for usage and crash diagnostics, documented in their standalone privacy policies. Those events never include invoice content, trip records, addresses, or business-purpose text. Any other app that adds diagnostics will document it in a policy before release.',
   },
   {
     q: 'How do I report a security issue?',
@@ -28,7 +28,7 @@ const faqItems = [
 
 <Base
   title="Support — Dashze Labs"
-  description="Support for Posture Plus and Dashze Labs: bug reports, privacy questions, data deletion, and the fastest way to reach the studio."
+  description="Support for Posture Plus, MileLog AI, Billing & Simple Invoice Maker, and Dashze Labs: bug reports, privacy questions, data deletion, and the fastest way to reach the studio."
   canonicalPath="/support/"
 >
   <PageHero
@@ -52,12 +52,28 @@ const faqItems = [
         <span class="kicker">App support</span>
         <h2>Pick the right door.</h2>
         <p>
-          Posture Plus is local-first, so most fixes start with the device. These are the paths
-          that solve the common cases.
+          Our apps are local-first, so most fixes start with the device. These are the paths that
+          solve the common cases.
         </p>
       </div>
 
-      <div class="grid grid--2">
+      <div class="grid grid--3">
+        <article class="support-card">
+          <span class="badge badge--soon">MileLog AI</span>
+          <h3>Trips, deductions, reports</h3>
+          <p>
+            For a trip that will not save, a report or export that looks off, or a paywall or
+            restore-purchase question, tell us the screen, what you expected, and whether Google
+            Play showed a trial.
+          </p>
+          <a class="text-link" href={u('/privacy/milelog-ai/')}>
+            MileLog AI privacy policy <Icon name="arrow-right" size={15} />
+          </a>
+          <a class="text-link" href={u('/terms/milelog-ai/')}>
+            MileLog AI terms of service <Icon name="arrow-right" size={15} />
+          </a>
+        </article>
+
         <article class="support-card">
           <span class="badge badge--soon">Posture Plus</span>
           <h3>Progress, video, routines</h3>
@@ -122,7 +138,7 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="data-deletion">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">Data deletion</span>
@@ -133,7 +149,7 @@ const faqItems = [
         </p>
       </div>
 
-      <div class="grid grid--2">
+      <div class="grid grid--3">
         <article class="support-card">
           <h3>Posture Plus</h3>
           <ol class="steps-list">
@@ -145,12 +161,22 @@ const faqItems = [
         </article>
 
         <article class="support-card">
-          <h3>Other Dashze Labs apps</h3>
+          <h3>MileLog AI</h3>
           <ol class="steps-list">
-            <li>Posture Plus is the first app in release.</li>
-            <li>When another app ships, its privacy policy and deletion steps will appear here.</li>
-            <li>For a general privacy request, email us with the subject “Data deletion request”.</li>
-            <li>Include the app name, app version, and approximate date so we can help.</li>
+            <li>Open Android Settings → Apps → MileLog AI.</li>
+            <li>Tap Storage &amp; cache → Clear storage.</li>
+            <li>Or uninstall the app. Trips, vehicles, settings, and the local usage counter are removed.</li>
+            <li>Clearing data does not cancel MileLog Pro; cancel it in Google Play → Subscriptions.</li>
+          </ol>
+        </article>
+
+        <article class="support-card">
+          <h3>Billing &amp; Simple Invoice Maker &amp; other apps</h3>
+          <ol class="steps-list">
+            <li>Open Android Settings → Apps → the app.</li>
+            <li>Tap Storage → Clear data to remove invoices, profile, and preferences.</li>
+            <li>Or uninstall the app. There is no server-side copy for us to delete.</li>
+            <li>For Firebase telemetry, email us with the subject “Data deletion request”.</li>
           </ol>
         </article>
       </div>

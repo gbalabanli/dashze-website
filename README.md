@@ -18,7 +18,9 @@ for work, play, and wellbeing.
 | `/privacy/` | Master privacy policy for Dashze Labs and its apps |
 | `/privacy/posture-plus/` | Standalone policy for Posture Plus (Play Console) |
 | `/privacy/simple-invoice-maker/` | Standalone policy for Billing & Simple Invoice Maker (Play Console) |
+| `/privacy/milelog-ai/` | Standalone policy for MileLog AI (Play Console) |
 | `/terms/` | Terms of use |
+| `/terms/milelog-ai/` | App-specific terms for MileLog AI (free plan, MileLog Pro subscriptions, tax disclaimer) |
 | `/support/` | Support hub, data deletion steps, FAQ |
 | `/404.html` | Custom not found page |
 
@@ -81,6 +83,10 @@ verification commands, is in [`docs/launch/cloudflare-dns.md`](docs/launch/cloud
 
 - Posture Plus: `https://dashze.com/privacy/posture-plus/`
 - Billing & Simple Invoice Maker (`com.estimate.receipt.generator`): `https://dashze.com/privacy/simple-invoice-maker/`
+- MileLog AI (`com.milelog.ai` — package name pending final decision before first Play upload):
+  - Privacy: `https://dashze.com/privacy/milelog-ai/`
+  - Terms: `https://dashze.com/terms/milelog-ai/`
+  - Data deletion steps: `https://dashze.com/support/#data-deletion`
 - Developer policy: `https://dashze.com/privacy/`
 - Support email: `support@dashze.com`
 

@@ -2,7 +2,7 @@
 
 > Copy-paste source for Play Console → **App content → Data safety**.
 > Keep this file in sync with the published policy and the actual app build.
-> Last reviewed: 2026-12-07.
+> Last reviewed: 2026-12-17.
 
 ## How to read this
 
@@ -64,7 +64,70 @@ Posture Plus code change and a new build — out of scope for the website.
 
 ---
 
-## 2. Future Dashze Labs apps
+## 2. MileLog AI — `com.milelog.ai` (package name pending final decision)
+
+Policy: `https://dashze.com/privacy/milelog-ai/` · Terms: `https://dashze.com/terms/milelog-ai/` ·
+Deletion steps: `https://dashze.com/support/#data-deletion` · Version documented: 0.2.3.
+
+### Summary
+- No account, no sign-in, no ads, no developer backend.
+- Trip records, vehicles, settings, geocode cache, device-local monthly usage counter, and the local subscription snapshot stay in app-private storage.
+- Optional foreground location permission may be requested at onboarding; the 0.2.3 release does not read or use location to log drives (Map route is locked/disabled; Manual logging is title + distance) and has no background location, activity recognition, or boot permissions.
+- Google Firebase Analytics and Firebase Crashlytics collect limited usage events, device/app information, identifiers, and crash diagnostics in native builds; web builds use a no-op telemetry adapter.
+- Google Play Billing processes MileLog Pro subscriptions ($11.00/month or $117.99/year, 3-day trial only if offered at checkout); the app receives entitlement/product status only, never card details.
+- No data sale, no cross-context behavioral advertising.
+
+### Data types (Play Console declaration as submitted)
+| Play category | Data type | Collected | Shared | Optional? | Purposes | Policy section |
+| --- | --- | --- | --- | --- | --- | --- |
+| Financial info | Purchase history (subscription product/entitlement status via Google Play) | **Yes** | No | No (required for Pro purchases) | App functionality | §6 |
+| App info and performance | Crash logs (Crashlytics) | **Yes** | No | No | App functionality, Analytics | §5 |
+| App info and performance | Diagnostics (Firebase telemetry, non-fatal errors) | **Yes** | No | No | App functionality, Analytics | §5 |
+| Device or other IDs | Device/installation identifiers; Android advertising ID where available (Firebase) | **Yes** | No | No | App functionality, Analytics | §5 |
+| App activity | App interactions (five custom events listed below) | **Yes** | No | No | App functionality, Analytics | §5 |
+
+Custom events: `app_opened`; `drive_created` (`entry_mode`, `category`); `quota_limit_reached`; `paywall_viewed` (`source`); `drive_classified` (`category`). No address text, business-purpose text, tags, vehicle details, or trip content.
+
+### Location / permissions
+- Foreground location permission is requested optionally at onboarding (planned map feature). In 0.2.3 it is not used to log drives: Map route is locked/disabled, Manual mode needs no location, and denying permission leaves all current features working.
+- Release manifest: foreground-only location; no `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE`, `ACTIVITY_RECOGNITION`, or boot permissions.
+- Location is declared **not collected** (Play Console form: no Approximate/Precise location data types). Firebase Analytics may derive coarse region from IP; revisit if Play guidance changes or map features ship.
+
+### On-device only (not “collected”)
+| Data | Where | Why |
+| --- | --- | --- |
+| Trip records: timestamps, addresses/manual titles, coordinates when used, miles, deduction, classification, business purpose, tags, vehicle ID, odometer values, rate, entry mode | MMKV on native, localStorage on web | Recordkeeping, reports, exports |
+| Vehicle details: make, model, year, nickname, odometer, connection choice | MMKV/localStorage | Vehicle defaults and odometer fields |
+| Settings and preferences | MMKV/localStorage | Remember choices |
+| Subscription snapshot: product ID, active flag, expiry, source, last checked | MMKV/localStorage | Unlock Pro and support Restore Purchases |
+| Device-local monthly usage counter (month key + drive count) | MMKV/localStorage | Free plan: 11 drive creations per local calendar month |
+| Geocoding cache keyed by rounded coordinates | MMKV/localStorage | Avoid duplicate lookups (future map features) |
+
+### Handling answers (App content declarations)
+| Question | Answer |
+| --- | --- |
+| Does the app collect or share required data types? | **Yes** (collected; not shared) |
+| Is all collected data encrypted in transit? | **Yes** — Firebase and Google Play use HTTPS/TLS. |
+| Do you provide a way for users to request data deletion? | **Yes** — clear storage/uninstall removes local data; email `support@dashze.com` for telemetry deletion requests (target response 2 business days; confirmation within 30 days per global policy). URL: `https://dashze.com/privacy/milelog-ai/#retention` (or `https://dashze.com/support/#data-deletion`). |
+| Is data collection required or can users choose? | **Required** for the telemetry types above in native builds; no in-app telemetry opt-out in 0.2.3. Location permission is optional and unused for logging. |
+| Is data sold? | **No.** |
+| Ads? | **No ads.** Ads declaration = “No, my app does not contain ads”. |
+| Advertising ID declaration? | **Yes — Analytics** (Firebase merges `com.google.android.gms.permission.AD_ID`; not used for advertising by us). |
+| Account creation? | **No** — Sign in details = No restricted access. |
+| Target audience? | **18 and over**; not directed to children under 13. |
+| Financial features? | **None** — in-app subscription is handled by Google Play Billing. |
+| Health apps? | **No.** |
+| Government apps? | **No.** |
+
+### Consistency checklist for MileLog AI
+- [ ] If the Android package name changes before the first Play upload, update `app.json`, policy/terms pages, and this matrix together.
+- [ ] If advertising ID collection is disabled in Firebase, update the Data safety declaration, Ads ID declaration, and policy §5 together.
+- [ ] Do not mark Location as collected while 0.2.3 keeps the Map route locked; revisit when map/geocoding features ship.
+- [ ] Update policy if an in-app telemetry opt-out is added.
+
+---
+
+## 3. Future Dashze Labs apps
 
 No other app is shipped. When one ships, add a row set here and a policy section before the
 Play listing goes live. Default stance for new Dashze Labs apps:
@@ -77,7 +140,7 @@ Play listing goes live. Default stance for new Dashze Labs apps:
 
 ---
 
-## 3. Consistency checklist
+## 4. Consistency checklist
 
 - [ ] Every data type on the Play listing appears in the matching policy.
 - [ ] Every data type in the policy appears in this matrix.
