@@ -3,7 +3,7 @@
 > Every factual claim on dashze.com must trace to a source here. Update this file in the same
 > change that alters a claim. Placeholders are explicitly marked and must be resolved before launch.
 
-Last reviewed: 2026-12-15
+Last reviewed: 2026-12-18
 
 ## 1. Brand & legal
 
@@ -82,35 +82,45 @@ Last reviewed: 2026-12-15
 | --- | --- | --- |
 | 512 icon | `public/apps/simple-invoice-maker/icon.png` | `InvoiceAppMVP_v1/store/assets/icon-512.png` |
 
-## 2c. MileLog AI
+## 2c. AutoMile
 
 | Claim | Value | Source |
 | --- | --- | --- |
-| Display name | MileLog AI | `MillageTrackerApp/store-assets/listing.md`; `AGENTS.md` |
-| Package | `com.milelog.ai` (pending final package-name decision before first Play upload; update policy, terms, and Play Console if changed) | `MillageTrackerApp/app.json`; owner decision pending |
-| Version documented | 0.2.3 (versionCode 4) | `MillageTrackerApp/app.json`; `docs/GOOGLE_PLAY_RELEASE.md` |
+| Display name | AutoMile (Google Play title: `AutoMile: Mileage Tracker`) | Approved rebrand plan (REQ-47, 2026-12-18) |
+| Package | `com.dashze.mileagetracker` | Approved rebrand plan (REQ-47, 2026-12-18) |
+| Version documented | 1.0.0 | Approved rebrand plan (REQ-47, 2026-12-18) |
 | Categories / tabs | Drives, Reports, Settings; 3 tabs | `MillageTrackerApp/app/(tabs)/`; `AGENTS.md` |
+| Feature scope | Manual drive logging only: title + distance in km converted to miles (`km ÷ 1.609344`); Business/Personal classification with a required written purpose for Business; optional tags; editable active vehicle; Current Year / Last Year / Custom date ranges; PDF Audit Log + CSV exports; 2026 IRS business mileage rate; local offline-first storage. Map route is locked/disabled (“Soon”); no GPS tracking, automatic drive detection, fuel calculator, or expense ledger | Approved rebrand plan (REQ-47); `MillageTrackerApp/AGENTS.md`; `store-assets/listing.md`; `store-assets/screenshots/README.md` |
 | Free plan | 11 drive creations per local calendar month, device-local counter, reset each local month, deleting a drive does not refund a slot | `MillageTrackerApp/AGENTS.md`; `lib/quota.ts` |
-| Pro subscription | $11.00/month or $117.99/year (about $9.83/month; “Save 11%” badge); auto-renewing Google Play Billing; 3-day free trial only when Google Play shows an offer on both plans | `MillageTrackerApp/AGENTS.md`; `store-assets/listing.md`; `app/paywall.tsx` |
-| Local storage | Trips, vehicles, settings, geocode cache, device-local monthly usage counter, local subscription snapshot (product ID, active flag, expiry, source, last checked); no account, no developer backend | `MillageTrackerApp/store-assets/legal/privacy-policy.html`; `types/trip.ts`; `store/` |
-| Location | Optional foreground location permission may be requested at onboarding; 0.2.3 does not read or use location to log drives, Map route is locked/disabled, logging is manual by title + distance; no background location, activity recognition, or boot permissions; no auto-detection shipped | `MillageTrackerApp/app.json`; `store-assets/legal/privacy-policy.html`; `docs/MVP_SPEC.md` |
+| Pro subscription | AutoMile Pro: $11.00/month or $117.99/year (about $9.83/month; “Save 11%” badge); auto-renewing Google Play Billing; optional 3-day free trial only if offered at Google Play checkout | Approved rebrand plan (REQ-47); `MillageTrackerApp/AGENTS.md`; `store-assets/listing.md`; `app/paywall.tsx` |
+| Local storage | Drives, vehicles, settings, device-local monthly usage counter, local subscription snapshot (product ID, active flag, expiry, source, last checked); no account, no developer backend. Location-based address/coordinate fields and geocode cache are reserved for future map features and are not populated by logging in 1.0.0 | Approved rebrand plan (REQ-47); `store-assets/legal/privacy-policy.html`; `types/trip.ts`; `store/` |
+| Location | Optional foreground-only location permission may be requested at onboarding; 1.0.0 does not read or use location to log drives, Map route is locked/disabled, logging is manual by title + distance; no background location, activity recognition, or boot permissions; no GPS tracking or auto-detection | Approved rebrand plan (REQ-47); `MillageTrackerApp/app.json`; `store-assets/legal/privacy-policy.html`; `docs/MVP_SPEC.md` |
 | Telemetry | Native builds: Firebase Analytics + Crashlytics (`@react-native-firebase`) — events `app_opened`, `drive_created`, `quota_limit_reached`, `paywall_viewed`, `drive_classified`; no addresses, business-purpose text, tags, or trip content; may process Android advertising ID where available; web builds use no-op telemetry adapter | `MillageTrackerApp/lib/telemetry.native.ts`; `store-assets/legal/privacy-policy.html`; `store-assets/data-safety.md` |
-| Payments | Google Play Billing processes MileLog Pro subscriptions; app receives entitlement/product status only, never card details | `MillageTrackerApp/app/paywall.tsx`; `store-assets/legal/privacy-policy.html` |
+| Payments | Google Play Billing processes AutoMile Pro subscriptions; app receives entitlement/product status only, never card details | `MillageTrackerApp/app/paywall.tsx`; `store-assets/legal/privacy-policy.html` |
 | Exports | Range-scoped PDF Audit Log and CSV generated on device and shared through OS share sheet; JSON deferred | `MillageTrackerApp/AGENTS.md`; `store-assets/legal/privacy-policy.html` |
 | Ads / sale | No ads, no ad networks or data brokers, no sale of personal data | `MillageTrackerApp/AGENTS.md`; `store-assets/legal/privacy-policy.html` |
 | Tax disclaimer | Recordkeeping/calculation tool; not tax, legal, or accounting advice; not affiliated with the IRS or Google; 2026 IRS business rate $0.76/mile is a US reference | `MillageTrackerApp/store-assets/legal/terms-of-service.html`; `constants/theme.ts` (`IRSRates`) |
-| Target audience | Adults; target audience 18 and over in Google Play; not directed to children under 13 | `MillageTrackerApp/store-assets/legal/privacy-policy.html`; Play Console App content |
-| Policy effective date | 17 December 2026 | `MillageTrackerApp/store-assets/legal/*.html`; this site |
-| Standalone policy URL | `https://dashze.com/privacy/milelog-ai/` | This site |
-| Standalone terms URL | `https://dashze.com/terms/milelog-ai/` | This site |
+| Target audience | Adults 18+; not directed to children under 13 | `MillageTrackerApp/store-assets/legal/privacy-policy.html`; Play Console App content |
+| Policy effective date | 18 December 2026 | `src/pages/privacy/automile.astro`; `src/pages/terms/automile.astro` |
+| Standalone policy URL | `https://dashze.com/privacy/automile/` | This site |
+| Standalone terms URL | `https://dashze.com/terms/automile/` | This site |
+| Legacy URLs | `/privacy/milelog-ai/` and `/terms/milelog-ai/` redirect (meta refresh + canonical) to `/privacy/automile/` and `/terms/automile/` | `src/pages/privacy/milelog-ai.astro`; `src/pages/terms/milelog-ai.astro` |
 | Data deletion steps | `https://dashze.com/support/#data-deletion` | This site |
-| Policy source | Migrated from `MillageTrackerApp/store-assets/legal/privacy-policy.html` and `terms-of-service.html` into `src/pages/privacy/milelog-ai.astro` and `src/pages/terms/milelog-ai.astro` | `MillageTrackerApp/store-assets/legal/` |
+| Policy source | Rebranded from the MileLog AI policy/terms into `src/pages/privacy/automile.astro` and `src/pages/terms/automile.astro`; version 1.0.0, package `com.dashze.mileagetracker`, effective 18 December 2026 | This site; approved rebrand plan (REQ-47) |
 | Contact email | support@dashze.com (studio mailbox; responses within 2 business days) | Studio policy; `MillageTrackerApp/store-assets/legal/` |
 
-### MileLog AI assets
+### AutoMile assets
 | Asset | Destination | Source |
 | --- | --- | --- |
-| 512 icon | `public/apps/milelog-ai/icon.png` | `MillageTrackerApp/store-assets/graphics/icon-512.png` |
+| 512 icon | `public/apps/automile/icon.png` | `MillageTrackerApp/store-assets/graphics/icon-512.png` |
+| Screenshot Drives | `public/apps/automile/screens/01-drives.jpg` | `MillageTrackerApp/store-assets/screenshots/01-drives.png` (optimized 540×960 JPEG, quality 82) |
+| Screenshot Reports | `public/apps/automile/screens/03-reports.jpg` | `MillageTrackerApp/store-assets/screenshots/03-reports.png` (optimized 540×960 JPEG, quality 82) |
+
+> The 0.2.1 `02-add-drive.png` and `04-settings.png` captures in
+> `MillageTrackerApp/store-assets/screenshots/` are stale for the current UI / old-branded
+> (`04-settings.png` shows “MILELOG PRO”; `02-add-drive.png` predates the locked Map route
+> switch). They are not published on the AutoMile page; recapture from the current 1.0.0 build
+> before adding an Add Drive or Settings gallery image.
 
 ## 3. Concept apps (placeholders)
 
@@ -144,9 +154,9 @@ as live app screenshots or used as evidence that those apps exist. The hero visu
 
 | Claim | Basis | Notes |
 | --- | --- | --- |
-| “No ad SDKs” | Posture Plus, Billing & Simple Invoice Maker, and MileLog AI bundle no ads or ad SDK | True for current apps; keep it true or update the line |
-| “No account walls” | Posture Plus, Billing & Simple Invoice Maker, and MileLog AI have no accounts | True |
-| “Local-first by default” | App content stays on device in all three apps | True with documented exceptions: Posture Plus optional YouTube playback and Billing & Simple Invoice Maker + MileLog AI Firebase telemetry |
+| “No ad SDKs” | Posture Plus, Billing & Simple Invoice Maker, and AutoMile bundle no ads or ad SDK | True for current apps; keep it true or update the line |
+| “No account walls” | Posture Plus, Billing & Simple Invoice Maker, and AutoMile have no accounts | True |
+| “Local-first by default” | App content stays on device in all three apps | True with documented exceptions: Posture Plus optional YouTube playback and Billing & Simple Invoice Maker + AutoMile Firebase telemetry |
 | “No cookies, no trackers” (site) | This site ships no analytics/JS | Keep true; do not add analytics without updating the policy |
 | “Built in İstanbul” | Studio location | True |
 | “Independent studio” | Owner-operated | True |

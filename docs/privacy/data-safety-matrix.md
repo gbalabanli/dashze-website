@@ -2,7 +2,7 @@
 
 > Copy-paste source for Play Console → **App content → Data safety**.
 > Keep this file in sync with the published policy and the actual app build.
-> Last reviewed: 2026-12-17.
+> Last reviewed: 2026-12-18.
 
 ## How to read this
 
@@ -64,17 +64,17 @@ Posture Plus code change and a new build — out of scope for the website.
 
 ---
 
-## 2. MileLog AI — `com.milelog.ai` (package name pending final decision)
+## 2. AutoMile — `com.dashze.mileagetracker`
 
-Policy: `https://dashze.com/privacy/milelog-ai/` · Terms: `https://dashze.com/terms/milelog-ai/` ·
-Deletion steps: `https://dashze.com/support/#data-deletion` · Version documented: 0.2.3.
+Policy: `https://dashze.com/privacy/automile/` · Terms: `https://dashze.com/terms/automile/` ·
+Deletion steps: `https://dashze.com/support/#data-deletion` · Version documented: 1.0.0.
 
 ### Summary
 - No account, no sign-in, no ads, no developer backend.
-- Trip records, vehicles, settings, geocode cache, device-local monthly usage counter, and the local subscription snapshot stay in app-private storage.
-- Optional foreground location permission may be requested at onboarding; the 0.2.3 release does not read or use location to log drives (Map route is locked/disabled; Manual logging is title + distance) and has no background location, activity recognition, or boot permissions.
+- Drives, vehicles, settings, device-local monthly usage counter, and the local subscription snapshot stay in app-private storage. Address/coordinate fields and the geocode cache are reserved for future map features and are not populated by logging in 1.0.0.
+- Optional foreground location permission may be requested at onboarding; the 1.0.0 release does not read or use location to log drives (Map route is locked/disabled; Manual logging is title + distance) and has no background location, activity recognition, or boot permissions. This release does not include GPS tracking, automatic drive detection, a fuel calculator, or an expense ledger.
 - Google Firebase Analytics and Firebase Crashlytics collect limited usage events, device/app information, identifiers, and crash diagnostics in native builds; web builds use a no-op telemetry adapter.
-- Google Play Billing processes MileLog Pro subscriptions ($11.00/month or $117.99/year, 3-day trial only if offered at checkout); the app receives entitlement/product status only, never card details.
+- Google Play Billing processes AutoMile Pro subscriptions ($11.00/month or $117.99/year, optional 3-day trial only if offered at checkout); the app receives entitlement/product status only, never card details.
 - No data sale, no cross-context behavioral advertising.
 
 ### Data types (Play Console declaration as submitted)
@@ -89,27 +89,27 @@ Deletion steps: `https://dashze.com/support/#data-deletion` · Version documente
 Custom events: `app_opened`; `drive_created` (`entry_mode`, `category`); `quota_limit_reached`; `paywall_viewed` (`source`); `drive_classified` (`category`). No address text, business-purpose text, tags, vehicle details, or trip content.
 
 ### Location / permissions
-- Foreground location permission is requested optionally at onboarding (planned map feature). In 0.2.3 it is not used to log drives: Map route is locked/disabled, Manual mode needs no location, and denying permission leaves all current features working.
+- Foreground location permission is requested optionally at onboarding (planned map feature). In 1.0.0 it is not used to log drives: Map route is locked/disabled, Manual mode needs no location, and denying permission leaves all current features working. GPS tracking, automatic drive detection, a fuel calculator, and an expense ledger are not included in this release.
 - Release manifest: foreground-only location; no `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE`, `ACTIVITY_RECOGNITION`, or boot permissions.
 - Location is declared **not collected** (Play Console form: no Approximate/Precise location data types). Firebase Analytics may derive coarse region from IP; revisit if Play guidance changes or map features ship.
 
 ### On-device only (not “collected”)
 | Data | Where | Why |
 | --- | --- | --- |
-| Trip records: timestamps, addresses/manual titles, coordinates when used, miles, deduction, classification, business purpose, tags, vehicle ID, odometer values, rate, entry mode | MMKV on native, localStorage on web | Recordkeeping, reports, exports |
+| Drive records: timestamps, manual title, miles, deduction, classification, business purpose, tags, vehicle ID, odometer values, rate, entry mode (address/coordinate fields reserved for future map features, not populated in 1.0.0) | MMKV on native, localStorage on web | Recordkeeping, reports, exports |
 | Vehicle details: make, model, year, nickname, odometer, connection choice | MMKV/localStorage | Vehicle defaults and odometer fields |
 | Settings and preferences | MMKV/localStorage | Remember choices |
 | Subscription snapshot: product ID, active flag, expiry, source, last checked | MMKV/localStorage | Unlock Pro and support Restore Purchases |
 | Device-local monthly usage counter (month key + drive count) | MMKV/localStorage | Free plan: 11 drive creations per local calendar month |
-| Geocoding cache keyed by rounded coordinates | MMKV/localStorage | Avoid duplicate lookups (future map features) |
+| Geocoding cache keyed by rounded coordinates (reserved; not used in 1.0.0) | MMKV/localStorage | Avoid duplicate lookups (future map features) |
 
 ### Handling answers (App content declarations)
 | Question | Answer |
 | --- | --- |
 | Does the app collect or share required data types? | **Yes** (collected; not shared) |
 | Is all collected data encrypted in transit? | **Yes** — Firebase and Google Play use HTTPS/TLS. |
-| Do you provide a way for users to request data deletion? | **Yes** — clear storage/uninstall removes local data; email `support@dashze.com` for telemetry deletion requests (target response 2 business days; confirmation within 30 days per global policy). URL: `https://dashze.com/privacy/milelog-ai/#retention` (or `https://dashze.com/support/#data-deletion`). |
-| Is data collection required or can users choose? | **Required** for the telemetry types above in native builds; no in-app telemetry opt-out in 0.2.3. Location permission is optional and unused for logging. |
+| Do you provide a way for users to request data deletion? | **Yes** — clear storage/uninstall removes local data; email `support@dashze.com` for telemetry deletion requests (target response 2 business days; confirmation within 30 days per global policy). URL: `https://dashze.com/privacy/automile/#retention` (or `https://dashze.com/support/#data-deletion`). |
+| Is data collection required or can users choose? | **Required** for the telemetry types above in native builds; no in-app telemetry opt-out in 1.0.0. Location permission is optional and unused for logging. |
 | Is data sold? | **No.** |
 | Ads? | **No ads.** Ads declaration = “No, my app does not contain ads”. |
 | Advertising ID declaration? | **Yes — Analytics** (Firebase merges `com.google.android.gms.permission.AD_ID`; not used for advertising by us). |
@@ -119,11 +119,12 @@ Custom events: `app_opened`; `drive_created` (`entry_mode`, `category`); `quota_
 | Health apps? | **No.** |
 | Government apps? | **No.** |
 
-### Consistency checklist for MileLog AI
-- [ ] If the Android package name changes before the first Play upload, update `app.json`, policy/terms pages, and this matrix together.
+### Consistency checklist for AutoMile
+- [ ] Keep `com.dashze.mileagetracker`, version 1.0.0, policy/terms pages, and this matrix aligned if the package or build changes.
 - [ ] If advertising ID collection is disabled in Firebase, update the Data safety declaration, Ads ID declaration, and policy §5 together.
-- [ ] Do not mark Location as collected while 0.2.3 keeps the Map route locked; revisit when map/geocoding features ship.
+- [ ] Do not mark Location as collected while 1.0.0 keeps the Map route locked; revisit when map/geocoding features ship.
 - [ ] Update policy if an in-app telemetry opt-out is added.
+- [ ] Legacy `/privacy/milelog-ai/` and `/terms/milelog-ai/` routes remain redirect-only; keep new URLs in Play Console.
 
 ---
 

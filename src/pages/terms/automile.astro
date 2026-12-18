@@ -1,0 +1,378 @@
+---
+import LegalLayout from '../../components/LegalLayout.astro';
+import { ADDRESS, EMAIL, u } from '../../lib/site';
+
+const toc = [
+  { id: 'acceptance', label: '1. Acceptance and parties' },
+  { id: 'eligibility', label: '2. Eligibility' },
+  { id: 'license', label: '3. License' },
+  { id: 'service', label: '4. The App and its features' },
+  { id: 'subscriptions', label: '5. Free plan and AutoMile Pro' },
+  { id: 'no-tax-advice', label: '6. No tax, legal, or accounting advice' },
+  { id: 'responsibilities', label: '7. Your responsibilities' },
+  { id: 'third-party', label: '8. Third-party services' },
+  { id: 'disclaimers', label: '9. Disclaimers' },
+  { id: 'liability', label: '10. Limitation of liability' },
+  { id: 'indemnity', label: '11. Indemnification' },
+  { id: 'termination', label: '12. Termination' },
+  { id: 'changes', label: '13. Changes to these Terms' },
+  { id: 'governing-law', label: '14. Governing law and disputes' },
+  { id: 'general', label: '15. General' },
+  { id: 'contact', label: '16. Contact us' },
+];
+
+const app = {
+  name: 'AutoMile',
+  icon: '/apps/automile/icon.png',
+  packageName: 'com.dashze.mileagetracker',
+};
+---
+
+<LegalLayout
+  title="AutoMile Terms of Service"
+  description="Terms for using AutoMile, including the free plan, AutoMile Pro subscriptions and conditional 3-day free trial, Google Play Billing, and tax disclaimers."
+  canonicalPath="/terms/automile/"
+  effective="18 December 2026"
+  reviewed="18 December 2026"
+  effectiveIso="2026-12-18"
+  reviewedIso="2026-12-18"
+  toc={toc}
+  app={app}
+  sectionLabel="Terms"
+  sectionHref="/terms/"
+  badge="App terms"
+>
+  <Fragment slot="lede">
+    The agreement for using AutoMile: your licence, the free plan, AutoMile Pro subscriptions
+    handled by Google Play, and the limits of a tax recordkeeping tool.
+  </Fragment>
+
+  <div class="callout callout--amber">
+    <p>
+      <strong>Short version.</strong> AutoMile is a recordkeeping and calculation tool, not tax,
+      legal, or accounting advice. The free plan allows 11 drive creations per local calendar
+      month; AutoMile Pro is an auto-renewing Google Play subscription. Manage or cancel
+      subscriptions in Google Play. Local drive records stay on your device, so keep your own
+      exports or backups.
+    </p>
+  </div>
+
+  <h2 id="acceptance">1. Acceptance and parties</h2>
+  <p>
+    These Terms of Service (“Terms”) are an agreement between you and <strong>Dashze Labs</strong>,
+    {ADDRESS} (“AutoMile”, “we”, “us”, “our”), the operator of the AutoMile Android application
+    (package <strong>com.dashze.mileagetracker</strong>) and related services (the “App”).
+  </p>
+  <p>
+    By downloading, installing, accessing, or using the App, you agree to these Terms. If you do
+    not agree, do not use the App and uninstall it. Your use of the App is also subject to Google
+    Play’s terms and policies, including the Google Play Terms of Service and Google Play Developer
+    Distribution Agreement where applicable. If there is a conflict between these Terms and Google
+    Play’s terms regarding the Play Store or Google Play Billing, Google Play’s terms govern that
+    aspect.
+  </p>
+  <p>
+    Our <a href={u('/privacy/automile/')}>AutoMile Privacy Policy</a> explains how the App
+    handles information. Questions about these Terms can be sent to
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+  </p>
+
+  <h2 id="eligibility">2. Eligibility</h2>
+  <p>
+    The App is intended for users in the United States and is designed for adults. You must be at
+    least 18 years old (or the age of majority where you live) to use the App or purchase a
+    subscription, and you must be able to form a binding contract. The App is not directed to
+    children under 13. By using the App, you represent that you meet these requirements.
+  </p>
+
+  <h2 id="license">3. License</h2>
+  <p>
+    Subject to your compliance with these Terms and applicable Google Play terms, we grant you a
+    limited, personal, non-exclusive, non-transferable, revocable license to install and use the
+    App on Android devices that you own or control, solely for your personal or internal business
+    recordkeeping.
+  </p>
+  <p>You may not, and may not permit anyone else to:</p>
+  <ul>
+    <li>
+      copy, modify, distribute, sell, lease, sublicense, or commercially exploit the App, except as
+      expressly permitted by these Terms or applicable law;
+    </li>
+    <li>
+      reverse engineer, decompile, disassemble, or attempt to derive source code, except to the
+      extent applicable law expressly permits it despite this limitation;
+    </li>
+    <li>
+      remove or alter proprietary notices, or bypass security, licensing, or subscription controls;
+    </li>
+    <li>
+      use the App unlawfully, fraudulently, or in a way that harms others or interferes with the
+      App’s operation; or
+    </li>
+    <li>use automated means to access or overload the App or related services.</li>
+  </ul>
+
+  <h2 id="service">4. The App and its features</h2>
+  <p>
+    AutoMile is a mileage and deduction recordkeeping tool. In the current 1.0.0 release, features
+    include three tabs (Drives, Reports, and Settings), Add Drive with a Manual / Map route switch
+    (Manual is the default; the Map route option is locked/disabled in this version, with address
+    search and automatic route distance planned for a future release), manual drive entry by title
+    and distance in kilometers converted to miles, Business/Personal classification with a required
+    business purpose for Business trips, optional tags, editable active vehicle details in Settings
+    (name, make, model, year, and odometer), Current Year / Last Year / Custom date-range reports,
+    range-scoped PDF Audit Log and CSV exports, the 2026 IRS business mileage rate, and local
+    offline-first storage on your device.
+  </p>
+  <p>
+    Version 1.0.0 is a manual mileage log and does not include GPS tracking, automatic drive
+    detection, a fuel calculator, or an expense ledger. Location permission is optional and
+    foreground-only, and this release does not use location to log drives.
+  </p>
+  <p>
+    The App does not require an account and does not operate a developer backend that stores your
+    trips. Trip records and settings are stored locally on your device. PDF and CSV exports are
+    generated on your device, and when you share an export, the recipient you choose receives the
+    exported data. You are responsible for keeping backups of any records you need, for example by
+    exporting PDF or CSV files or otherwise copying data off the device.
+  </p>
+  <p>
+    We may modify, update, or discontinue features of the App over time. We do not guarantee that
+    the App will always be available, uninterrupted, timely, or error-free, or that it will work on
+    every device or Android version.
+  </p>
+
+  <h2 id="subscriptions">5. Free plan and AutoMile Pro subscriptions</h2>
+  <h3>Free plan</h3>
+  <p>
+    The free plan includes up to <strong>11 drive creations per local calendar month</strong>. The
+    counter is stored locally on your device and resets at the start of each local calendar month.
+    Deleting a drive does not refund a free drive slot. Because enforcement is device-local and no
+    server is used, uninstalling the App, clearing app data, or changing the device clock can reset
+    or affect the counter. We may adjust free-plan features in future releases.
+  </p>
+  <h3>AutoMile Pro subscription and optional 3-day free trial</h3>
+  <p>
+    AutoMile Pro is an auto-renewing subscription that unlocks unlimited drive creation (removing
+    the 11-drive monthly cap). The plan prices and any free trial are shown by Google Play at
+    checkout:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Plan</th>
+          <th>US reference price</th>
+          <th>Monthly equivalent</th>
+          <th>Optional trial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pro Monthly</strong></td>
+          <td>$11.00 per month</td>
+          <td>$11.00 / month</td>
+          <td>
+            If a 3-day free trial offer is available for your account and shown in Google Play
+            checkout: 3 days free, then $11.00 per month.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Pro Yearly</strong></td>
+          <td>$117.99 per year</td>
+          <td>about $9.83 / month</td>
+          <td>
+            If a 3-day free trial offer is available for your account and shown in Google Play
+            checkout: 3 days free, then $117.99 per year.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The yearly plan is marketed with a “Save 11%” badge compared with paying monthly. Prices are
+    set and displayed by Google Play in your local currency; the amounts above are US reference
+    prices only, and applicable taxes may apply. A 3-day free trial applies only if it is available
+    for your selected plan and shown in Google Play checkout. If no trial offer is shown, billing
+    starts at purchase and the subscription auto-renews at the selected price. Trial length and
+    eligibility are as shown by Google Play at checkout. Prices may change as permitted by Google
+    Play and applicable law.
+  </p>
+  <h3>Billing, renewal, and cancellation</h3>
+  <ul>
+    <li>
+      Purchases and subscriptions are processed by Google Play Billing. We do not receive or store
+      your card or bank details.
+    </li>
+    <li>
+      <strong>If a 3-day free trial is shown at checkout:</strong> 3 days free, then auto-renews at
+      the selected price unless canceled at least 24 hours before the trial ends. You will not be
+      charged during the trial; unless you cancel at least 24 hours before the trial ends, the
+      subscription auto-renews and your Google Play account is charged the selected price
+      (then-current price: $11.00/month for Pro Monthly or $117.99/year for Pro Yearly, US
+      reference) at the end of the trial. If no trial offer is shown at checkout, billing starts at
+      purchase.
+    </li>
+    <li>
+      <strong>Renewal:</strong> after any trial, subscriptions auto-renew unless canceled at least
+      24 hours before the end of the current billing period (or as stated by Google Play). Payment
+      is charged to your Google Play account at confirmation of purchase (at purchase if no trial
+      is shown, or at the end of the trial if a trial applies), and renewal charges are handled
+      according to Google Play’s terms and the price shown at renewal.
+    </li>
+    <li>
+      <strong>Cancellation:</strong> you can manage or cancel anytime in Google Play
+      (<em>Play Store → Subscriptions</em>). If a trial applies, cancel before the trial ends to
+      avoid being charged. Cancellation stops future charges; except as required by law or Google
+      Play policy, payments already made are non-refundable and partial periods are not refunded.
+    </li>
+    <li>Deleting the App or clearing app data does not cancel your subscription. Cancel it in Google Play.</li>
+    <li>
+      Entitlement is checked client-side using Google Play purchase data and stored on your device
+      to unlock Pro features. “Restore purchases” uses Google Play purchase status and requires the
+      same Google account used for the purchase. Server-side receipt verification is not currently
+      performed and may be added later.
+    </li>
+  </ul>
+
+  <h2 id="no-tax-advice">6. No tax, legal, or accounting advice</h2>
+  <div class="callout callout--amber">
+    <p>
+      <strong>AutoMile does not provide tax, legal, or accounting advice.</strong> We are not a
+      tax adviser, accountant, CPA, enrolled agent, or law firm, and we are not affiliated with the
+      IRS or Google. Nothing in the App, reports, or these Terms is tax advice; consult a tax
+      professional about your situation.
+    </p>
+  </div>
+  <p>
+    The App is a recordkeeping and calculation tool. Deduction amounts, tax savings estimates, and
+    reports are estimates based on the rates entered in the App (such as the 2026 IRS business
+    mileage rate of $0.76 per mile) and the information you provide. You are solely responsible for
+    the accuracy and completeness of your records, for maintaining supporting documentation, and
+    for determining whether any deduction is available to you. IRS rules and rates can change.
+    Consult a qualified tax professional about your specific situation. We do not guarantee any
+    particular deduction, tax outcome, or audit result.
+  </p>
+
+  <h2 id="responsibilities">7. Your responsibilities</h2>
+  <ul>
+    <li>
+      Provide accurate trip, vehicle, and business-purpose information; Business trips require a
+      written business purpose.
+    </li>
+    <li>Use the App only for lawful purposes and comply with applicable tax and recordkeeping laws.</li>
+    <li>
+      Keep your own backups. Local data can be lost if you uninstall the App, clear app data, reset
+      your device, or lose or damage your device.
+    </li>
+    <li>
+      Protect access to your device and Google account, since trip data is stored locally on your
+      device.
+    </li>
+    <li>
+      Review exported PDF and CSV files before sharing them and only share them with recipients you
+      trust.
+    </li>
+  </ul>
+
+  <h2 id="third-party">8. Third-party services</h2>
+  <p>
+    The App relies on third-party services, including Google Play Billing for subscriptions, Google
+    Firebase Analytics and Crashlytics for diagnostics, and Android platform services (including
+    optional foreground location permission reserved for planned map features, which version 1.0.0
+    does not use for logging). These services are governed by their own terms and privacy policies.
+    We are not responsible for the availability, performance, or practices of third-party services.
+  </p>
+
+  <h2 id="disclaimers">9. Disclaimers</h2>
+  <p>
+    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APP IS PROVIDED “AS IS” AND “AS
+    AVAILABLE”, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING
+    IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
+    NON-INFRINGEMENT, AND ACCURACY. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED,
+    ERROR-FREE, SECURE, FREE OF VIRUSES OR HARMFUL COMPONENTS, OR THAT DATA WILL NOT BE LOST OR
+    CORRUPTED. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF CERTAIN WARRANTIES, SO SOME OF THE
+    ABOVE EXCLUSIONS MAY NOT APPLY TO YOU.
+  </p>
+
+  <h2 id="liability">10. Limitation of liability</h2>
+  <p>
+    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WE AND OUR AFFILIATES, OFFICERS, DIRECTORS,
+    EMPLOYEES, AND AGENTS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+    EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL, TAX
+    BENEFITS, OR AUDIT PENALTIES, ARISING OUT OF OR RELATED TO THE APP OR THESE TERMS, EVEN IF WE
+    WERE ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+  </p>
+  <p>
+    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OUR TOTAL AGGREGATE LIABILITY FOR ALL CLAIMS
+    ARISING OUT OF OR RELATING TO THE APP OR THESE TERMS WILL NOT EXCEED THE GREATER OF (A) THE
+    AMOUNT YOU PAID FOR THE APP OR AN AUTOMILE PRO SUBSCRIPTION IN THE TWELVE (12) MONTHS BEFORE
+    THE EVENT GIVING RISE TO THE CLAIM, OR (B) FIFTY U.S. DOLLARS (USD $50.00).
+  </p>
+  <p>
+    Nothing in these Terms limits or excludes liability that cannot be limited or excluded under
+    applicable law (such as liability for fraud, willful misconduct, gross negligence, or death or
+    personal injury where required by law). Some jurisdictions do not allow certain limitations, so
+    parts of this section may not apply to you.
+  </p>
+
+  <h2 id="indemnity">11. Indemnification</h2>
+  <p>
+    To the extent permitted by law, you agree to defend, indemnify, and hold harmless AutoMile and
+    its affiliates, officers, directors, employees, and agents from claims, damages, liabilities,
+    and expenses (including reasonable legal fees) arising from your misuse of the App, your
+    violation of these Terms, or your violation of any law or third-party right.
+  </p>
+
+  <h2 id="termination">12. Termination</h2>
+  <p>
+    These Terms apply while you use the App. You may stop using the App and uninstall it at any
+    time. We may suspend or terminate your access to the App or features if you breach these Terms
+    or if required by law. Uninstalling the App does not cancel a paid subscription; cancel it
+    separately in Google Play. Provisions that by their nature should survive termination
+    (including disclaimers, limitation of liability, no-tax-advice, and governing-law provisions)
+    will survive.
+  </p>
+
+  <h2 id="changes">13. Changes to these Terms</h2>
+  <p>
+    We may update these Terms from time to time. When we do, we will revise the “Last reviewed”
+    date and post the updated Terms at this location. If changes are material, we will provide
+    notice as required by applicable law or Google Play policy. If you do not agree to the updated
+    Terms, stop using the App and uninstall it. Your continued use after the updated Terms take
+    effect means you accept them. The current version always lives at
+    <a href="https://dashze.com/terms/automile/">https://dashze.com/terms/automile/</a>.
+  </p>
+
+  <h2 id="governing-law">14. Governing law and disputes</h2>
+  <p>
+    These Terms are governed by the laws of the Republic of Türkiye, without regard to
+    conflict-of-law rules, and any dispute will be brought in the courts located in İstanbul,
+    Türkiye, unless applicable mandatory consumer law provides otherwise. Nothing in these Terms
+    limits your mandatory rights as a consumer under the laws of your place of residence.
+  </p>
+
+  <h2 id="general">15. General</h2>
+  <p>
+    If any provision of these Terms is found unenforceable, it will be limited or removed to the
+    minimum extent necessary, and the remaining provisions will remain in full effect. Our failure
+    to enforce a provision is not a waiver. You may not assign these Terms without our consent; we
+    may assign them in connection with a merger, acquisition, or sale of assets. These Terms,
+    together with our <a href={u('/privacy/automile/')}>Privacy Policy</a> and any terms shown in
+    Google Play that apply to your use of the App, are the entire agreement between you and us
+    regarding the App. Section headings are for convenience only.
+  </p>
+
+  <h2 id="contact">16. Contact us</h2>
+  <p>For questions about these Terms, contact:</p>
+  <p>
+    <strong>AutoMile — Legal Contact</strong><br />
+    <strong>Dashze Labs</strong><br />
+    {ADDRESS}<br />
+    Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a> (responses within 2 business days)
+  </p>
+  <p>
+    See also the <a href={u('/privacy/automile/')}>AutoMile Privacy Policy</a> and the
+    <a href={u('/terms/')}>Dashze Labs Terms of Use</a>.
+  </p>
+</LegalLayout>

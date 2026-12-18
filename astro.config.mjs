@@ -10,5 +10,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   compressHTML: false,
-  integrations: [sitemap()],
+  integrations: [
+    // Legacy legal redirects are noindex; keep them out of the sitemap.
+    sitemap({ filter: (page) => !page.includes('/milelog-ai/') }),
+  ],
 });

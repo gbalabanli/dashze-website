@@ -15,12 +15,14 @@ for work, play, and wellbeing.
 | `/` | Landing: hero, trust strip, featured app, categories, catalogue, principles, studio, privacy teaser, FAQ, contact |
 | `/apps/` | Catalogue grouped by Business / Games / Fitness |
 | `/apps/posture-plus/` | Posture Plus detail, real screenshots, privacy link |
+| `/apps/automile/` | AutoMile detail (manual business mileage log), real screenshots, privacy link |
 | `/privacy/` | Master privacy policy for Dashze Labs and its apps |
 | `/privacy/posture-plus/` | Standalone policy for Posture Plus (Play Console) |
 | `/privacy/simple-invoice-maker/` | Standalone policy for Billing & Simple Invoice Maker (Play Console) |
-| `/privacy/milelog-ai/` | Standalone policy for MileLog AI (Play Console) |
+| `/privacy/automile/` | Standalone policy for AutoMile (Play Console) |
 | `/terms/` | Terms of use |
-| `/terms/milelog-ai/` | App-specific terms for MileLog AI (free plan, MileLog Pro subscriptions, tax disclaimer) |
+| `/terms/automile/` | App-specific terms for AutoMile (free plan, AutoMile Pro subscriptions, tax disclaimer) |
+| `/privacy/milelog-ai/`, `/terms/milelog-ai/` | Legacy redirects to `/privacy/automile/` and `/terms/automile/` |
 | `/support/` | Support hub, data deletion steps, FAQ |
 | `/404.html` | Custom not found page |
 
@@ -83,10 +85,11 @@ verification commands, is in [`docs/launch/cloudflare-dns.md`](docs/launch/cloud
 
 - Posture Plus: `https://dashze.com/privacy/posture-plus/`
 - Billing & Simple Invoice Maker (`com.estimate.receipt.generator`): `https://dashze.com/privacy/simple-invoice-maker/`
-- MileLog AI (`com.milelog.ai` — package name pending final decision before first Play upload):
-  - Privacy: `https://dashze.com/privacy/milelog-ai/`
-  - Terms: `https://dashze.com/terms/milelog-ai/`
+- AutoMile (`com.dashze.mileagetracker`, version 1.0.0):
+  - Privacy: `https://dashze.com/privacy/automile/`
+  - Terms: `https://dashze.com/terms/automile/`
   - Data deletion steps: `https://dashze.com/support/#data-deletion`
+  - Legacy `/privacy/milelog-ai/` and `/terms/milelog-ai/` redirect to the AutoMile pages
 - Developer policy: `https://dashze.com/privacy/`
 - Support email: `support@dashze.com`
 
