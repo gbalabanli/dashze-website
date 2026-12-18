@@ -16,6 +16,7 @@ for work, play, and wellbeing.
 | `/apps/` | Catalogue grouped by Business / Games / Fitness |
 | `/apps/posture-plus/` | Posture Plus detail, real screenshots, privacy link |
 | `/apps/automile/` | AutoMile detail (manual business mileage log), real screenshots, privacy link |
+| `/apps/simple-invoice-maker/` | Billing & Simple Invoice Maker detail (PDF proforma invoices), real screenshots, privacy link |
 | `/privacy/` | Master privacy policy for Dashze Labs and its apps |
 | `/privacy/posture-plus/` | Standalone policy for Posture Plus (Play Console) |
 | `/privacy/simple-invoice-maker/` | Standalone policy for Billing & Simple Invoice Maker (Play Console) |

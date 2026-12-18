@@ -1,0 +1,280 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppHero from '../../components/AppHero.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { appBySlug } from '../../lib/apps';
+import { EMAIL, u } from '../../lib/site';
+
+const app = appBySlug('simple-invoice-maker')!;
+
+const screenshots = [
+  {
+    src: '/apps/simple-invoice-maker/screens/01-invoice-list.jpg',
+    alt: 'Billing & Simple Invoice Maker invoice list showing a Northwind Retail Ltd. proforma invoice marked Unsent and a Cedar & Co. invoice marked Sent, with totals.',
+    caption: 'Invoice list',
+  },
+  {
+    src: '/apps/simple-invoice-maker/screens/02-create-invoice.jpg',
+    alt: 'New Proforma Invoice form with sequential number PRO-2026-0003, client name, date and due date fields, an add-item control, and a Save & Preview button.',
+    caption: 'Create',
+  },
+  {
+    src: '/apps/simple-invoice-maker/screens/03-invoice-preview.jpg',
+    alt: 'Proforma Invoice #PRO-2026-0001 preview for Northwind Retail Ltd. showing one line item, subtotal, editable 5% GST/HST, and a $1,050.00 total.',
+    caption: 'Preview',
+  },
+  {
+    src: '/apps/simple-invoice-maker/screens/04-invoice-ready.jpg',
+    alt: 'Proforma Invoice Ready confirmation with a summary of Maple Studio Inc., invoice PRO-2026-0001, and Mark as Sent and Send as PDF actions.',
+    caption: 'Ready to send',
+  },
+];
+
+const features = [
+  {
+    icon: 'download',
+    title: 'PDF proforma invoices',
+    body: 'Turn a client, line items, and your business profile into a clean, print-ready PDF. The same layout works as a quote or estimate before the job and a receipt record after it.',
+  },
+  {
+    icon: 'globe',
+    title: '5 regional layouts',
+    body: 'Canada (the default), the United States, the United Kingdom, Germany, and France — each with its own tax label, tax ID field, payment details, date and number formats, and Letter or A4 paper.',
+  },
+  {
+    icon: 'layers',
+    title: 'Sequential numbers',
+    body: 'Invoice numbers advance automatically per region and year, such as PRO-2026-0001 in Canada or RE-2026-0001 in Germany, so numbers stay monotonic and are never reused.',
+  },
+  {
+    icon: 'check',
+    title: 'Automatic tax and totals',
+    body: 'Set the tax rate on each document — 5% GST/HST by default in Canada — and the subtotal, tax, and grand total recalculate for you. Totals stay in your region’s currency.',
+  },
+  {
+    icon: 'briefcase',
+    title: '4 currencies, no conversion',
+    body: 'CAD for Canada, USD for the US, GBP for the UK, and EUR for Germany and France. The currency is snapshotted on each invoice and never rewritten by a later region change.',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Simple list, sent or unsent',
+    body: 'Your document list shows client name, date, status, and total at a glance. Mark a document as sent when you have shared it, and keep the PDF on your device for your records.',
+  },
+  {
+    icon: 'wifi-off',
+    title: 'Offline, close to instantly',
+    body: 'No account, no cloud, and no spreadsheet. Creation, calculation, and PDF export work without a network connection, and the documents you hand out inherit Letter or A4 formatting from your region.',
+  },
+  {
+    icon: 'lock',
+    title: 'Local-first storage',
+    body: 'Your business profile, client names, invoices, and numbering counters stay on your device. English, German, and French interfaces follow your device, with Canada English as the fallback.',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Set up your profile',
+    body: 'Enter your business name and payment details once, and pick your region in Settings. The region sets your currency, tax label and default rate, tax ID, paper size, and numbering prefix.',
+  },
+  {
+    num: '02',
+    title: 'Create the document',
+    body: 'Add the client, dates, and line items. The next sequential number is filled in for you, and the tax and total calculate as you work.',
+  },
+  {
+    num: '03',
+    title: 'Preview and export the PDF',
+    body: 'Review the paper-style preview, adjust the tax if needed, then download or share the PDF through your phone’s share sheet or print dialog.',
+  },
+];
+
+const audiences = [
+  {
+    title: 'Freelancers & contractors',
+    body: 'Send a proforma invoice or quote before the job and reuse the same clean layout as a receipt record once the work is done.',
+  },
+  {
+    title: 'Small business owners & shops',
+    body: 'Create documents in seconds without accounting software or a messy spreadsheet, in the currency and layout your region expects.',
+  },
+  {
+    title: 'Field service professionals',
+    body: 'Plumbers, electricians, and self-employed professionals can bill from the job site — everything works offline until you choose to share.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Billing & Simple Invoice Maker',
+  alternateName: 'Proforma Invoice Maker',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Android',
+  url: 'https://dashze.com/apps/simple-invoice-maker/',
+  description:
+    'Billing & Simple Invoice Maker creates offline PDF proforma invoices, quotes, and receipts with automatic tax totals, sequential numbering, and five regional layouts for Canada, the US, the UK, Germany, and France in CAD, USD, GBP, and EUR.',
+  publisher: { '@type': 'Organization', name: 'Dashze Labs', url: 'https://dashze.com' },
+};
+---
+
+<Base
+  title="Billing & Simple Invoice Maker — Dashze Labs"
+  description="Billing & Simple Invoice Maker (Proforma Invoice Maker on Google Play) creates fast offline PDF proforma invoices, quotes, and receipts: automatic tax totals, sequential numbers, five regional layouts in CAD, USD, GBP, and EUR, with data that stays on your device."
+  canonicalPath="/apps/simple-invoice-maker/"
+  ogImageAlt="Billing & Simple Invoice Maker — fast PDF proforma invoices, quotes, and receipts by Dashze Labs."
+  jsonLd={jsonLd}
+>
+  <AppHero
+    app={app}
+    tagline="Fast PDF proforma invoices, quotes, and receipts — offline, with automatic tax totals and sequential numbers."
+    chips={['PDF invoices', '5 regions', 'CAD · USD · GBP · EUR', 'English · Deutsch · Français', 'Offline']}
+    primaryLabel="Coming soon to Google Play"
+    primaryDisabled
+    secondaryLabel="Read privacy policy"
+    secondaryHref={u('/privacy/simple-invoice-maker/')}
+    visualSrc="/apps/simple-invoice-maker/screens/03-invoice-preview.jpg"
+    visualAlt="Billing & Simple Invoice Maker proforma invoice preview showing line items, GST/HST, and total."
+    glow="rgba(37, 99, 235, 0.2)"
+    storeIcon="none"
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">A look inside</span>
+        <h2>Real screens, matched to what ships.</h2>
+        <p>
+          Captures from the release build’s invoice list, create form, paper-style preview, and
+          ready-to-send confirmation.
+        </p>
+      </div>
+      <ScreenshotGallery images={screenshots} label="Billing & Simple Invoice Maker screenshots" />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">What’s inside</span>
+        <h2>A focused invoice maker, not accounting software.</h2>
+        <p>
+          Everything you need to turn a job into a clean PDF document and hand it to your client —
+          with no account, no subscription wall, and no cloud dependency.
+        </p>
+      </div>
+
+      <div class="grid grid--4">
+        {features.map((feature) => (
+          <article class="feature-item">
+            <span class="feature-icon"><Icon name={feature.icon} size={19} /></span>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>Three steps from job to PDF.</h2>
+      </div>
+      <div class="grid grid--3" style="gap: 32px;">
+        {steps.map((step) => (
+          <article class="step">
+            <span class="step-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="privacy-panel">
+        <span class="privacy-panel-icon"><Icon name="shield" size={22} /></span>
+        <div>
+          <h2>Your invoices stay on your phone.</h2>
+          <p>
+            Billing &amp; Simple Invoice Maker has no account, no sign-in, and no developer backend.
+            Your business profile, client details, invoices, and numbering counters live in
+            app-private storage; clearing app data or uninstalling removes them.
+          </p>
+          <ul>
+            <li>No sign-up, no login, no cloud profile.</li>
+            <li>No ads and no sale of personal data.</li>
+            <li>
+              Firebase Analytics and Crashlytics collect limited usage and crash diagnostics; they
+              never include invoice text, amounts, client names, tax IDs, or payment details.
+            </li>
+          </ul>
+          <p style="margin-top: 14px;">
+            <a href={u('/privacy/simple-invoice-maker/')}>Read the full Billing &amp; Simple Invoice Maker policy →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Who it’s for</span>
+        <h2>Built for people who bill for their own work.</h2>
+      </div>
+      <div class="grid grid--3">
+        {audiences.map((audience) => (
+          <article class="feature-item">
+            <h3>{audience.title}</h3>
+            <p>{audience.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="disclaimer">
+        <strong>What these documents are.</strong> Billing &amp; Simple Invoice Maker is an
+        independent app and is not affiliated with, endorsed by, or acting on behalf of any
+        government agency. Documents generated by the app are for informational and proforma
+        purposes only and are not official tax invoices. Exported PDFs stay on your device until
+        you share them; the app does not send documents anywhere on its own.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="support-card">
+        <span class="kicker">Support</span>
+        <h3>Questions about Billing &amp; Simple Invoice Maker?</h3>
+        <p>
+          Email us with your device model, app version, and what happened. We usually reply within
+          two business days.
+        </p>
+        <a class="text-link" href={`mailto:${EMAIL}?subject=Billing%20%26%20Simple%20Invoice%20Maker%20support`}>
+          {EMAIL} <Icon name="arrow-up-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Want to know when Billing & Simple Invoice Maker lands?"
+    text="Email us and we will tell you when the Google Play listing goes live. No newsletter, no list, no noise."
+    primaryLabel="Email us"
+    secondaryLabel="See all apps"
+    secondaryHref={u('/apps/')}
+  />
+</Base>

@@ -76,11 +76,19 @@ Last reviewed: 2026-12-18
 | Printing/sharing | Generated HTML handed to device browser or OS print/save dialog; app does not send the document | `InvoiceAppMVP_v1/store/privacy-policy.md` |
 | Region/language | Device region/language preselects Canada (default), US, UK, Germany, or France; unsupported locales fall back to Canada English (`en-CA`); override in Settings | `InvoiceAppMVP_v1/store/privacy-policy.md`; `InvoiceAppMVP_v1/AGENTS.md` |
 | Children | Business tool, not directed to children | `InvoiceAppMVP_v1/store/privacy-policy.md` |
+| Catalogue listing | Business app listed at `/apps/simple-invoice-maker/` with status Coming soon (Google Play listing in review, not yet live); no store link until published | `InvoiceAppMVP_v1/docs/plan/PLAY_RELEASE.md`; `InvoiceAppMVP_v1/store/listing/en-ca.md` |
+| Regions / currencies / languages | Canada (default) / US / UK / Germany / France; CAD / USD / GBP / EUR (snapshotted per invoice, no conversion); English (Canada default), German, French | `InvoiceAppMVP_v1/store/listing/en-ca.md`; `InvoiceAppMVP_v1/src/services/locale/regions.ts` |
+| Numbering | Sequential per region and year (`PRO-2026-0001`, `INV-…`, `RE-…`, `FA-…`); monotonic, never reused | `InvoiceAppMVP_v1/src/services/locale/regions.ts`; `InvoiceAppMVP_v1/src/services/numbering/index.ts` |
+| PDF / disclaimer | Same PDF layout reused as proforma invoice, quote/estimate, and receipt record; documents are informational/proforma only, not official tax invoices; independent app, not affiliated with any government agency | `InvoiceAppMVP_v1/store/listing/en-ca.md` |
 
 ### Billing & Simple Invoice Maker assets
 | Asset | Destination | Source |
 | --- | --- | --- |
 | 512 icon | `public/apps/simple-invoice-maker/icon.png` | `InvoiceAppMVP_v1/store/assets/icon-512.png` |
+| Screenshot Invoice list | `public/apps/simple-invoice-maker/screens/01-invoice-list.jpg` | `InvoiceAppMVP_v1/store/assets/screenshots/en-ca/03-invoice-list.png` (optimized 540×960 JPEG, quality 82) |
+| Screenshot Create | `public/apps/simple-invoice-maker/screens/02-create-invoice.jpg` | `InvoiceAppMVP_v1/store/assets/screenshots/en-ca/04-create-invoice.png` (optimized 540×960 JPEG, quality 82) |
+| Screenshot Preview | `public/apps/simple-invoice-maker/screens/03-invoice-preview.jpg` | `InvoiceAppMVP_v1/store/assets/screenshots/en-ca/05-invoice-preview.png` (optimized 540×960 JPEG, quality 82) |
+| Screenshot Ready | `public/apps/simple-invoice-maker/screens/04-invoice-ready.jpg` | `InvoiceAppMVP_v1/store/assets/screenshots/en-ca/06-invoice-ready.png` (optimized 540×960 JPEG, quality 82) |
 
 ## 2c. AutoMile
 
