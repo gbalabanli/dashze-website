@@ -1,6 +1,6 @@
 name: Dashze Website
 version: 0.1.0
-description: Astro static brand site for Dashze Labs, the studio behind Posture Plus, AutoMile, Billing & Simple Invoice Maker, and future apps.
+description: Astro static brand site for Dashze Labs, the studio behind Posture Plus, MileSaver, Billing & Simple Invoice Maker, and future apps.
 
 startup:
   - npm install
@@ -16,7 +16,7 @@ structure:
   src/layouts: Base document shell
   src/lib: Site constants and typed app inventory
   src/styles: Tokens, base reset, components
-  public/apps: Real Posture Plus, AutoMile, and Billing & Simple Invoice Maker assets + illustrated hero category mockups
+  public/apps: Real Posture Plus, MileSaver, and Billing & Simple Invoice Maker assets + illustrated hero category mockups
   docs: Master plan, phase plans, brand system, content sources, data-safety matrix
   tool/generate_assets.py: Idempotent brand + screenshot asset generator
   tool/hero_illustrated.html: Source for the business/games/wellbeing hero screens

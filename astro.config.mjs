@@ -11,7 +11,11 @@ export default defineConfig({
   trailingSlash: 'always',
   compressHTML: false,
   integrations: [
-    // Legacy legal redirects are noindex; keep them out of the sitemap.
-    sitemap({ filter: (page) => !page.includes('/milelog-ai/') }),
+    // Legacy redirects are noindex; keep them out of the sitemap.
+    // Covers /milelog-ai/ and the renamed /apps|privacy|terms/automile/ routes,
+    // while leaving canonical /apps/milesaver/, /privacy/milesaver/, /terms/milesaver/ entries.
+    sitemap({
+      filter: (page) => !page.includes('/milelog-ai/') && !page.includes('/automile/'),
+    }),
   ],
 });

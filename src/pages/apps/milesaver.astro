@@ -1,0 +1,275 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppHero from '../../components/AppHero.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { appBySlug } from '../../lib/apps';
+import { EMAIL, u } from '../../lib/site';
+
+const app = appBySlug('milesaver')!;
+
+const screenshots = [
+  {
+    src: '/apps/milesaver/screens/01-drives.jpg',
+    alt: 'MileSaver Drives tab showing year-to-date tax savings, All/Business/Personal/Unclassified filters, and manual drive entries with miles and deduction badges.',
+    caption: 'Drives',
+  },
+  {
+    src: '/apps/milesaver/screens/03-reports.jpg',
+    alt: 'MileSaver Reports tab with a Custom date range, estimated tax savings, business and personal miles, trip count, and Export PDF Audit Log and Export CSV buttons.',
+    caption: 'Reports',
+  },
+];
+
+const features = [
+  {
+    icon: 'smartphone',
+    title: 'Manual drive logging',
+    body: 'Enter a title and the distance in kilometers. The miles and estimated deduction preview update as you type, and the drive is saved in miles for IRS reports.',
+  },
+  {
+    icon: 'check',
+    title: 'Business or Personal',
+    body: 'Classify every drive. Business drives require a written business purpose, because the IRS expects one. Optional tags keep context like client meetings or supply runs handy.',
+  },
+  {
+    icon: 'layers',
+    title: 'Drives, Reports, Settings',
+    body: 'Three focused tabs: filter the drive list, review totals by date range, and edit your active vehicle or review the IRS rates in Settings.',
+  },
+  {
+    icon: 'clock',
+    title: 'Current, last, custom ranges',
+    body: 'Reports cover the current year or last year, or an inclusive custom start and end date you choose. Totals update for business miles, personal miles, trips, and estimated savings.',
+  },
+  {
+    icon: 'download',
+    title: 'PDF Audit Log + CSV',
+    body: 'Generate range-scoped exports on your device: a PDF Audit Log and a CPA-ready CSV. Share them through your phone’s share sheet with the recipient you choose.',
+  },
+  {
+    icon: 'briefcase',
+    title: '2026 IRS business rate',
+    body: 'Estimated deductions use the 2026 IRS business mileage rate of $0.76 per mile, shown in Settings. The figure is an estimate, not tax advice — confirm with a tax professional.',
+  },
+  {
+    icon: 'lock',
+    title: 'Local-first storage',
+    body: 'Drives, vehicle details, settings, and your local subscription snapshot stay on your device. No account, no sign-in, and no developer backend that stores your trips.',
+  },
+  {
+    icon: 'shield',
+    title: '11 free drives a month',
+    body: 'The free plan includes 11 drive creations per local calendar month. MileSaver Pro removes the cap; Google Play handles billing, localized prices, and any trial shown at checkout.',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Log the drive',
+    body: 'Manual is the active entry mode — the Map route option is locked and marked Soon in this release. Enter a title and the distance in kilometers; MileSaver converts km to miles (÷ 1.609344).',
+  },
+  {
+    num: '02',
+    title: 'Classify it',
+    body: 'Choose Business or Personal. For Business, type the required business purpose and add optional tags if you like. Nothing is silently defaulted.',
+  },
+  {
+    num: '03',
+    title: 'Review and export',
+    body: 'Open Reports for the current year, last year, or a custom date range, check the totals, and export a PDF Audit Log or CSV file whenever you need a record.',
+  },
+];
+
+const audiences = [
+  {
+    title: 'Freelancers & sole proprietors',
+    body: 'Keep a clean business mileage log for IRS Schedule C without maintaining a spreadsheet by hand.',
+  },
+  {
+    title: 'Rideshare & delivery drivers',
+    body: 'Record business drives and estimated deductions for Form 2106 or Schedule C, and export the record at tax time.',
+  },
+  {
+    title: 'Clients of tax preparers',
+    body: 'Hand your CPA a range-scoped PDF Audit Log or CSV with dates, miles, classifications, purposes, and totals.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'MileSaver',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Android',
+  url: 'https://dashze.com/apps/milesaver/',
+  description:
+    'MileSaver is a manual business mileage log and IRS tax deduction tracker with Business and Personal classification, 2026 IRS business mileage rate estimates, custom date ranges, PDF Audit Log and CSV exports, and on-device storage.',
+  publisher: { '@type': 'Organization', name: 'Dashze Labs', url: 'https://dashze.com' },
+};
+---
+
+<Base
+  title="MileSaver — Dashze Labs"
+  description="MileSaver is a manual business mileage log and IRS tax deduction tracker: km-to-miles logging, Business and Personal classification with a required purpose, custom date ranges, PDF Audit Log and CSV exports, and data that stays on your device."
+  canonicalPath="/apps/milesaver/"
+  ogImageAlt="MileSaver — business mileage log and IRS tax deduction tracker by Dashze Labs."
+  jsonLd={jsonLd}
+>
+  <AppHero
+    app={app}
+    tagline="Business mileage log and IRS tax deduction tracker — manual, local-first, and ready for your tax preparer."
+    chips={['Manual logging', '2026 IRS rate', 'Business + Personal', 'PDF + CSV', 'On-device data']}
+    primaryLabel="Coming soon to Google Play"
+    primaryDisabled
+    secondaryLabel="Read privacy policy"
+    secondaryHref={u('/privacy/milesaver/')}
+    visualSrc="/apps/milesaver/screens/01-drives.jpg"
+    visualAlt="MileSaver Drives screen showing year-to-date tax savings and manual drive entries."
+    glow="rgba(37, 99, 235, 0.2)"
+    storeIcon="none"
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">A look inside</span>
+        <h2>Real screens, matched to what ships.</h2>
+        <p>
+          Captures from the release build’s Drives and Reports tabs. The current release logs drives
+          manually, with Map route locked and marked Soon.
+        </p>
+      </div>
+      <ScreenshotGallery images={screenshots} label="MileSaver screenshots" />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">What’s inside</span>
+        <h2>A focused mileage log, not a bloated suite.</h2>
+        <p>
+          Everything you need to record business drives, estimate deductions, and hand clean records
+          to your tax preparer — with no account and no cloud dependency.
+        </p>
+      </div>
+
+      <div class="grid grid--4">
+        {features.map((feature) => (
+          <article class="feature-item">
+            <span class="feature-icon"><Icon name={feature.icon} size={19} /></span>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>Three steps from drive to export.</h2>
+      </div>
+      <div class="grid grid--3" style="gap: 32px;">
+        {steps.map((step) => (
+          <article class="step">
+            <span class="step-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="privacy-panel">
+        <span class="privacy-panel-icon"><Icon name="shield" size={22} /></span>
+        <div>
+          <h2>Your drives stay on your phone.</h2>
+          <p>
+            MileSaver has no account, no sign-in, and no developer backend. Drives, vehicle details,
+            settings, and your local subscription snapshot live in app-private storage; clearing app
+            data or uninstalling removes them.
+          </p>
+          <ul>
+            <li>No sign-up, no login, no cloud profile.</li>
+            <li>No ads and no sale of personal data.</li>
+            <li>
+              Firebase Analytics and Crashlytics collect limited usage and crash diagnostics; they
+              never include business-purpose text, tags, or trip content.
+            </li>
+            <li>
+              Location permission is optional and foreground-only, and the current release does not
+              use it to log drives because manual logging needs no location. MileSaver Pro
+              subscriptions are processed by Google Play.
+            </li>
+          </ul>
+          <p style="margin-top: 14px;">
+            <a href={u('/privacy/milesaver/')}>Read the full MileSaver policy →</a><br />
+            <a href={u('/terms/milesaver/')}>Read the MileSaver Terms of Service →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Who it’s for</span>
+        <h2>Built for people who deduct vehicle miles.</h2>
+      </div>
+      <div class="grid grid--3">
+        {audiences.map((audience) => (
+          <article class="feature-item">
+            <h3>{audience.title}</h3>
+            <p>{audience.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="disclaimer">
+        <strong>What this release does not do.</strong> MileSaver 1.0.1 is a manual mileage log. The
+        Map route option is locked and marked “Soon”; this release does not include GPS tracking,
+        automatic drive detection, a fuel calculator, or an expense ledger. Location permission is
+        optional and not used for logging. Deduction amounts are estimates, not tax, legal, or
+        accounting advice — consult a qualified tax professional about your situation.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="support-card">
+        <span class="kicker">Support</span>
+        <h3>Questions about MileSaver?</h3>
+        <p>
+          Email us with your device model, app version, and what happened. We usually reply within
+          two business days.
+        </p>
+        <a class="text-link" href={`mailto:${EMAIL}?subject=MileSaver%20support`}>
+          {EMAIL} <Icon name="arrow-up-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Want to know when MileSaver lands?"
+    text="Email us and we will tell you when the Google Play listing goes live. No newsletter, no list, no noise."
+    primaryLabel="Email us"
+    secondaryLabel="See all apps"
+    secondaryHref={u('/apps/')}
+  />
+</Base>

@@ -15,15 +15,15 @@ for work, play, and wellbeing.
 | `/` | Landing: hero, trust strip, featured app, categories, catalogue, principles, studio, privacy teaser, FAQ, contact |
 | `/apps/` | Catalogue grouped by Business / Games / Fitness |
 | `/apps/posture-plus/` | Posture Plus detail, real screenshots, privacy link |
-| `/apps/automile/` | AutoMile detail (manual business mileage log), real screenshots, privacy link |
+| `/apps/milesaver/` | MileSaver detail (manual business mileage log), real screenshots, privacy link |
 | `/apps/simple-invoice-maker/` | Billing & Simple Invoice Maker detail (PDF proforma invoices), real screenshots, privacy link |
 | `/privacy/` | Master privacy policy for Dashze Labs and its apps |
 | `/privacy/posture-plus/` | Standalone policy for Posture Plus (Play Console) |
 | `/privacy/simple-invoice-maker/` | Standalone policy for Billing & Simple Invoice Maker (Play Console) |
-| `/privacy/automile/` | Standalone policy for AutoMile (Play Console) |
+| `/privacy/milesaver/` | Standalone policy for MileSaver (Play Console) |
 | `/terms/` | Terms of use |
-| `/terms/automile/` | App-specific terms for AutoMile (free plan, AutoMile Pro subscriptions, tax disclaimer) |
-| `/privacy/milelog-ai/`, `/terms/milelog-ai/` | Legacy redirects to `/privacy/automile/` and `/terms/automile/` |
+| `/terms/milesaver/` | App-specific terms for MileSaver (free plan, MileSaver Pro subscriptions, tax disclaimer) |
+| `/privacy/milelog-ai/`, `/terms/milelog-ai/`, `/privacy/automile/`, `/terms/automile/`, `/apps/automile/` | Legacy redirects to `/privacy/milesaver/`, `/terms/milesaver/`, `/apps/milesaver/` |
 | `/support/` | Support hub, data deletion steps, FAQ |
 | `/404.html` | Custom not found page |
 
@@ -86,11 +86,11 @@ verification commands, is in [`docs/launch/cloudflare-dns.md`](docs/launch/cloud
 
 - Posture Plus: `https://dashze.com/privacy/posture-plus/`
 - Billing & Simple Invoice Maker (`com.estimate.receipt.generator`): `https://dashze.com/privacy/simple-invoice-maker/`
-- AutoMile (`com.dashze.mileagetracker`, version 1.0.0):
-  - Privacy: `https://dashze.com/privacy/automile/`
-  - Terms: `https://dashze.com/terms/automile/`
+- MileSaver (`com.dashze.mileagetracker`, version 1.0.1):
+  - Privacy: `https://dashze.com/privacy/milesaver/`
+  - Terms: `https://dashze.com/terms/milesaver/`
   - Data deletion steps: `https://dashze.com/support/#data-deletion`
-  - Legacy `/privacy/milelog-ai/` and `/terms/milelog-ai/` redirect to the AutoMile pages
+  - Legacy `/privacy/milelog-ai/`, `/terms/milelog-ai/`, `/privacy/automile/`, `/terms/automile/`, and `/apps/automile/` redirect to the MileSaver pages
 - Developer policy: `https://dashze.com/privacy/`
 - Support email: `support@dashze.com`
 

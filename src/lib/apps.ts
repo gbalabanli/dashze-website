@@ -22,6 +22,7 @@ export interface AppEntry {
   externalUrl?: string;
   externalLabel?: string;
   privacyHref?: string;
+  termsHref?: string;
   featured?: boolean;
 }
 
@@ -86,8 +87,8 @@ export const APPS: AppEntry[] = [
     featured: true,
   },
   {
-    slug: 'automile',
-    name: 'AutoMile',
+    slug: 'milesaver',
+    name: 'MileSaver',
     category: 'business',
     categoryLabel: 'Business',
     status: 'soon',
@@ -96,12 +97,13 @@ export const APPS: AppEntry[] = [
     tagline: 'Business mileage log and IRS tax deduction tracker — manual, local-first, and ready for your tax preparer.',
     description:
       'Log drives manually by title and distance in kilometers (saved in miles), classify Business or Personal with a required purpose, and export range-scoped PDF Audit Log and CSV records at the 2026 IRS business mileage rate — all on your device.',
-    icon: '/apps/automile/icon.png',
+    icon: '/apps/milesaver/icon.png',
     accent: 'var(--blue)',
     accentSoft: 'var(--blue-soft)',
     chips: ['Manual logging', 'Business + Personal', 'PDF + CSV', 'On-device data'],
-    href: '/apps/automile/',
-    privacyHref: '/privacy/automile/',
+    href: '/apps/milesaver/',
+    privacyHref: '/privacy/milesaver/',
+    termsHref: '/terms/milesaver/',
   },
   {
     slug: 'simple-invoice-maker',

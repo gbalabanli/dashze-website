@@ -27,7 +27,7 @@ const toc = [
 
 <LegalLayout
   title="Privacy Policy"
-  description="How Dashze Labs handles data for Posture Plus, Billing & Simple Invoice Maker, AutoMile, and dashze.com: local-first storage, Firebase telemetry for the invoice and mileage apps, optional YouTube playback for Posture Plus, no ads, and no sale of personal data."
+  description="How Dashze Labs handles data for Posture Plus, Billing & Simple Invoice Maker, MileSaver, and dashze.com: local-first storage, Firebase telemetry for the invoice and mileage apps, optional YouTube playback for Posture Plus, no ads, and no sale of personal data."
   canonicalPath="/privacy/"
   effective="18 December 2026"
   reviewed="18 December 2026"
@@ -40,8 +40,8 @@ const toc = [
     One policy for the studio and its apps. Posture Plus keeps your progress on your phone; the
     only off-device path is optional YouTube playback. Billing &amp; Simple Invoice Maker keeps
     invoices, client details, and your business profile on your device and sends only Firebase
-    telemetry. AutoMile keeps drives, vehicles, and settings on your device, uses Firebase
-    diagnostics, and offers AutoMile Pro through Google Play. This site sets no cookies.
+    telemetry. MileSaver keeps drives, vehicles, and settings on your device, uses Firebase
+    diagnostics, and offers MileSaver Pro through Google Play. This site sets no cookies.
   </Fragment>
 
   <div class="callout">
@@ -51,8 +51,8 @@ const toc = [
       processing is the optional YouTube player used for exercise videos. Billing &amp; Simple
       Invoice Maker keeps invoices, client details, and business profile on your device; Google
       Firebase Analytics and Crashlytics process usage and diagnostic telemetry only, not invoice
-      content. AutoMile keeps trip records, vehicles, and settings on your device; Firebase
-      telemetry and Google Play Billing process usage diagnostics and AutoMile Pro subscriptions.
+      content. MileSaver keeps trip records, vehicles, and settings on your device; Firebase
+      telemetry and Google Play Billing process usage diagnostics and MileSaver Pro subscriptions.
     </p>
   </div>
 
@@ -88,9 +88,9 @@ const toc = [
       advertising; invoice content is never sent.
     </li>
     <li>
-      AutoMile keeps trips, vehicle details, settings, and a local subscription snapshot on
+      MileSaver keeps trips, vehicle details, settings, and a local subscription snapshot on
       your device. It uses Firebase Analytics and Crashlytics for usage and crash diagnostics, and
-      Google Play Billing for AutoMile Pro subscriptions; trip and address content is never sent
+      Google Play Billing for MileSaver Pro subscriptions; trip and address content is never sent
       to us.
     </li>
     <li>We do not sell personal data or share it for advertising.</li>
@@ -125,13 +125,13 @@ const toc = [
           <td><a href={u('/privacy/simple-invoice-maker/')}>Invoice app policy</a></td>
         </tr>
         <tr>
-          <td><strong>AutoMile</strong></td>
+          <td><strong>MileSaver</strong></td>
           <td><code>com.dashze.mileagetracker</code></td>
           <td>
             Firebase Analytics/Crashlytics telemetry and Google Play purchase status only; drives,
             vehicle details, and settings stay on device.
           </td>
-          <td><a href={u('/privacy/automile/')}>AutoMile policy</a></td>
+          <td><a href={u('/privacy/milesaver/')}>MileSaver policy</a></td>
         </tr>
         <tr>
           <td>Future Dashze Labs apps</td>
@@ -146,8 +146,8 @@ const toc = [
     Each app has a standalone policy with the full detail:
     <a href={u('/privacy/posture-plus/')}>Posture Plus</a>,
     <a href={u('/privacy/simple-invoice-maker/')}>Billing &amp; Simple Invoice Maker</a>, and
-    <a href={u('/privacy/automile/')}>AutoMile</a>. AutoMile also has its own
-    <a href={u('/terms/automile/')}>Terms of Service</a>. If the summary here ever conflicts
+    <a href={u('/privacy/milesaver/')}>MileSaver</a>. MileSaver also has its own
+    <a href={u('/terms/milesaver/')}>Terms of Service</a>. If the summary here ever conflicts
     with a standalone policy, that standalone policy controls.
   </p>
 
@@ -188,13 +188,13 @@ const toc = [
     Settings or uninstalling the app deletes it permanently.
   </p>
 
-  <h3>AutoMile</h3>
+  <h3>MileSaver</h3>
   <ul>
     <li>
       drive records: timestamps, manual title, distance in miles, deduction, classification,
       business purpose, optional tags, vehicle ID, odometer values, applied rate per mile, and
       entry mode (location-based address and coordinate fields are reserved for future map features
-      and are not populated in version 1.0.0);
+      and are not populated in version 1.0.1);
     </li>
     <li>vehicle details: make, model, year, nickname, odometer values, and connection choice if provided;</li>
     <li>app settings and preferences;</li>
@@ -202,18 +202,18 @@ const toc = [
       a local subscription snapshot (product ID, active flag, expiry, source, and last-checked
       time), a device-local monthly usage counter, and a release-ignored debug flag;
     </li>
-    <li>a geocoding cache reserved for future map features (not used in version 1.0.0).</li>
+    <li>a geocoding cache reserved for future map features (not used in version 1.0.1).</li>
   </ul>
   <p>
     This data is not uploaded to a developer backend. Clearing the app's data in Android Settings
     or uninstalling the app removes it from your device. See the
-    <a href={u('/privacy/automile/')}>AutoMile policy</a> for the full detail.
+    <a href={u('/privacy/milesaver/')}>MileSaver policy</a> for the full detail.
   </p>
 
   <h2 id="information-we-collect">5. Information we collect</h2>
   <p>
     We collect information in only the situations below: telemetry from Billing &amp; Simple
-    Invoice Maker and AutoMile, the optional YouTube player in Posture Plus, and any email you
+    Invoice Maker and MileSaver, the optional YouTube player in Posture Plus, and any email you
     choose to send us.
   </p>
 
@@ -250,10 +250,10 @@ const toc = [
     for the full detail.
   </p>
 
-  <h3>AutoMile</h3>
+  <h3>MileSaver</h3>
   <p>
     We do not receive your trip records, business purposes, tags, vehicle details, or settings
-    from AutoMile. Native Android builds use Google Firebase services:
+    from MileSaver. Native Android builds use Google Firebase services:
   </p>
   <ul>
     <li>
@@ -271,11 +271,11 @@ const toc = [
   </ul>
   <p>
     Analytics events never include business-purpose text, tags, vehicle details, or trip content.
-    Google Play Billing processes AutoMile Pro subscriptions; the app receives
+    Google Play Billing processes MileSaver Pro subscriptions; the app receives
     product and entitlement status (such as product ID, active flag, and expiry) and stores a
     local snapshot so it can unlock Pro features and restore purchases. Card details never reach
     us. We do not use Firebase data for advertising or profiling, and we do not sell data. See the
-    <a href={u('/privacy/automile/')}>AutoMile policy</a> for the full detail.
+    <a href={u('/privacy/milesaver/')}>MileSaver policy</a> for the full detail.
   </p>
 
   <h3>Video playback and YouTube</h3>
@@ -321,10 +321,10 @@ const toc = [
     described in section 5 is collected through Firebase Analytics and Firebase Crashlytics.
   </p>
   <p>
-    AutoMile may request optional foreground location permission during onboarding for planned
-    map features, but the current 1.0.0 release does not use location to log drives (the Map route
+    MileSaver may request optional foreground location permission during onboarding for planned
+    map features, but the current 1.0.1 release does not use location to log drives (the Map route
     option is locked/disabled and drives are logged manually by title and distance) and requests no
-    background location, activity recognition, or boot permissions. Version 1.0.0 is a manual
+    background location, activity recognition, or boot permissions. Version 1.0.1 is a manual
     mileage log and does not include GPS tracking, automatic drive detection, a fuel calculator, or
     an expense ledger. Dashze Labs does not collect your trip records, business purposes, tags, or
     vehicle details; they stay on your device.
@@ -340,9 +340,9 @@ const toc = [
   <p>
     On-device data is used only to run the app: show your routine and progress in Posture Plus,
     create, calculate, number, and export invoices in Billing &amp; Simple Invoice Maker, or record
-    trips, vehicles, deductions, and reports in AutoMile. Firebase Analytics and Crashlytics
+    trips, vehicles, deductions, and reports in MileSaver. Firebase Analytics and Crashlytics
     data from the invoice and mileage apps is used to understand app usage and diagnose crashes;
-    Google Play purchase status in AutoMile unlocks Pro features. We do not use information for
+    Google Play purchase status in MileSaver unlocks Pro features. We do not use information for
     advertising, profiling, or automated decision-making.
   </p>
 
@@ -365,13 +365,13 @@ const toc = [
   <ul>
     <li>
       <strong>Google LLC (Firebase)</strong> — provides Firebase Analytics and Firebase Crashlytics
-      for Billing &amp; Simple Invoice Maker and AutoMile, processing usage analytics and crash
+      for Billing &amp; Simple Invoice Maker and MileSaver, processing usage analytics and crash
       diagnostics under its own policy. See
       <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google's Firebase privacy information</a>.
     </li>
     <li>
       <strong>Google LLC (Google Play)</strong> — distributes the apps and processes payments and
-      AutoMile Pro subscriptions under Google's terms and privacy policy. See
+      MileSaver Pro subscriptions under Google's terms and privacy policy. See
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.
     </li>
     <li>
@@ -408,10 +408,10 @@ const toc = [
     </li>
     <li>
       Firebase Analytics and Crashlytics telemetry from Billing &amp; Simple Invoice Maker and
-      AutoMile is retained by Google according to Firebase's retention settings.
+      MileSaver is retained by Google according to Firebase's retention settings.
     </li>
     <li>
-      Google Play subscription and purchase records for AutoMile Pro are held by Google under
+      Google Play subscription and purchase records for MileSaver Pro are held by Google under
       Google's terms and privacy policy.
     </li>
     <li>Support emails are kept for up to 24 months, so we can follow up on the same issue.</li>
@@ -451,7 +451,7 @@ const toc = [
   </p>
   <p>
     Because there are no accounts, we cannot look you up by name. For a Posture Plus, Billing
-    &amp; Simple Invoice Maker, or AutoMile request, we will usually point you to the local data
+    &amp; Simple Invoice Maker, or MileSaver request, we will usually point you to the local data
     controls, because Dashze Labs does not hold a server-side copy. For the apps that use Firebase
     telemetry, you can ask us to request deletion of telemetry associated with your app
     installation through Google Firebase. We confirm what we can within 30 days.
@@ -459,8 +459,8 @@ const toc = [
   <p>
     For data stored only on your device, open Android Settings → Apps → the app → Storage and
     choose <strong>Clear data</strong>, or uninstall the app. That removes the local records
-    immediately. In AutoMile, clearing app data or uninstalling also resets the device-local free
-    monthly drive counter, but it does not cancel an AutoMile Pro subscription — manage or cancel
+    immediately. In MileSaver, clearing app data or uninstalling also resets the device-local free
+    monthly drive counter, but it does not cancel a MileSaver Pro subscription — manage or cancel
     that in Google Play → Subscriptions. For YouTube data, use Google's privacy controls; for
     Android advertising identifier controls, use your Android settings.
   </p>
@@ -468,7 +468,7 @@ const toc = [
   <h2 id="children">13. Children</h2>
   <p>
     Our apps are not directed to children under 13, and we do not knowingly collect personal data
-    from children under 13, or under 16 where local law sets that age. AutoMile is intended for
+    from children under 13, or under 16 where local law sets that age. MileSaver is intended for
     adults (18+) because it concerns tax and subscription records. If you are a parent or guardian
     and believe that a child has provided us with data, email
     <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we will delete it.
@@ -477,7 +477,7 @@ const toc = [
   <h2 id="transfers">14. International transfers</h2>
   <p>
     Google (including Firebase Analytics and Crashlytics telemetry from Billing &amp; Simple
-    Invoice Maker and AutoMile, Google Play subscription processing, and YouTube playback in
+    Invoice Maker and MileSaver, Google Play subscription processing, and YouTube playback in
     Posture Plus), GitHub, and Cloudflare may process data outside Türkiye and the EEA, for example
     in the United States, as part of providing their services. Where the law requires it, these
     transfers are covered by the European Commission's standard contractual clauses or another
@@ -488,7 +488,7 @@ const toc = [
   <p>
     Data sent from the apps and from this website travels over HTTPS/TLS, so it is encrypted in
     transit. Posture Plus stores routine data, Billing &amp; Simple Invoice Maker stores invoices,
-    client details, business profile, and preferences, and AutoMile stores trips, vehicles, and
+    client details, business profile, and preferences, and MileSaver stores trips, vehicles, and
     settings in local app storage protected by the Android app sandbox. Dashze Labs does not
     operate a backend that stores your routine progress, invoice content, or trip records, so
     there is no server-side copy to breach.
@@ -531,9 +531,9 @@ const toc = [
     isteğe bağlı YouTube videoları Google'a veri gönderebilir. Billing &amp; Simple Invoice Maker'da
     fatura içeriğiniz, müşteri bilgileriniz ve işletme profiliniz cihazınızda kalır; uygulama
     yalnızca kullanım ve tanılama için Firebase Analytics ve Firebase Crashlytics telemetrisi
-    gönderir. AutoMile'de seyahat kayıtlarınız, araç bilgileriniz ve ayarlarınız cihazınızda
+    gönderir. MileSaver'de seyahat kayıtlarınız, araç bilgileriniz ve ayarlarınız cihazınızda
     kalır; uygulama kullanım ve tanılama için Firebase Analytics ve Firebase Crashlytics
-    telemetrisi gönderir, AutoMile Pro abonelikleri Google Play Billing üzerinden işlenir.
+    telemetrisi gönderir, MileSaver Pro abonelikleri Google Play Billing üzerinden işlenir.
     Verilerinizi satmıyoruz. Bu site çerez kullanmaz. Sorularınız için
     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
   </p>
