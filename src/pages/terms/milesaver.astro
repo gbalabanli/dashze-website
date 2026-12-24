@@ -32,8 +32,8 @@ const app = {
   title="MileSaver Terms of Service"
   description="Terms for using MileSaver, including the free plan, MileSaver Pro subscriptions and conditional 3-day free trial, Google Play Billing, and tax disclaimers."
   canonicalPath="/terms/milesaver/"
-  effective="21 December 2026"
-  reviewed="21 December 2026"
+  effective="24 December 2026"
+  reviewed="24 December 2026"
   effectiveIso="2026-12-21"
   reviewedIso="2026-12-21"
   toc={toc}
@@ -114,20 +114,19 @@ const app = {
 
   <h2 id="service">4. The App and its features</h2>
   <p>
-    MileSaver is a mileage and deduction recordkeeping tool. In the current 1.0.1 release, features
-    include three tabs (Drives, Reports, and Settings), Add Drive with a Manual / Map route switch
-    (Manual is the default; the Map route option is locked/disabled in this version, with address
-    search and automatic route distance planned for a future release), manual drive entry by title
+    MileSaver is a mileage and deduction recordkeeping tool. In the current 1.0.2 release, features
+    include three tabs (Drives, Reports, and Settings), manual drive entry via Add Drive by title
     and distance in kilometers converted to miles, Business/Personal classification with a required
     business purpose for Business trips, optional tags, editable active vehicle details in Settings
     (name, make, model, year, and odometer), Current Year / Last Year / Custom date-range reports,
     range-scoped PDF Audit Log and CSV exports, the 2026 IRS business mileage rate, and local
-    offline-first storage on your device.
+    offline-first storage on your device. MileSaver does not request or use location permission in
+    this version.
   </p>
   <p>
-    Version 1.0.1 is a manual mileage log and does not include GPS tracking, automatic drive
-    detection, a fuel calculator, or an expense ledger. Location permission is optional and
-    foreground-only, and this release does not use location to log drives.
+    Version 1.0.2 is a manual mileage log and does not include GPS tracking, automatic drive
+    detection, a fuel calculator, or an expense ledger. MileSaver does not request location
+    permission and does not use location to log drives.
   </p>
   <p>
     The App does not require an account and does not operate a developer backend that stores your
@@ -278,9 +277,9 @@ const app = {
   <h2 id="third-party">8. Third-party services</h2>
   <p>
     The App relies on third-party services, including Google Play Billing for subscriptions, Google
-    Firebase Analytics and Crashlytics for diagnostics, and Android platform services (including
-    optional foreground location permission reserved for planned map features, which version 1.0.1
-    does not use for logging). These services are governed by their own terms and privacy policies.
+    Firebase Analytics and Crashlytics for diagnostics, and Android platform services for app
+    permissions and file sharing. Location, map route, and geocoding features are not active in
+    1.0.2, and the App requests no location permission. These services are governed by their own terms and privacy policies.
     We are not responsible for the availability, performance, or practices of third-party services.
   </p>
 

@@ -69,7 +69,7 @@ const steps = [
   {
     num: '01',
     title: 'Log the drive',
-    body: 'Manual is the active entry mode — the Map route option is locked and marked Soon in this release. Enter a title and the distance in kilometers; MileSaver converts km to miles (÷ 1.609344).',
+    body: 'Enter a title and the distance in kilometers; MileSaver converts km to miles (÷ 1.609344).',
   },
   {
     num: '02',
@@ -139,7 +139,7 @@ const jsonLd = {
         <h2>Real screens, matched to what ships.</h2>
         <p>
           Captures from the release build’s Drives and Reports tabs. The current release logs drives
-          manually, with Map route locked and marked Soon.
+          manually, with no location permission requested.
         </p>
       </div>
       <ScreenshotGallery images={screenshots} label="MileSaver screenshots" />
@@ -206,8 +206,8 @@ const jsonLd = {
               never include business-purpose text, tags, or trip content.
             </li>
             <li>
-              Location permission is optional and foreground-only, and the current release does not
-              use it to log drives because manual logging needs no location. MileSaver Pro
+              No location permission is requested and the current release does not use location,
+              because manual logging needs none. MileSaver Pro
               subscriptions are processed by Google Play.
             </li>
           </ul>
@@ -240,10 +240,9 @@ const jsonLd = {
   <section class="section section--tight">
     <div class="wrap">
       <div class="disclaimer">
-        <strong>What this release does not do.</strong> MileSaver 1.0.1 is a manual mileage log. The
-        Map route option is locked and marked “Soon”; this release does not include GPS tracking,
-        automatic drive detection, a fuel calculator, or an expense ledger. Location permission is
-        optional and not used for logging. Deduction amounts are estimates, not tax, legal, or
+        <strong>What this release does not do.</strong> MileSaver 1.0.2 is a manual mileage log
+        with no location permission requested. This release does not include map route, GPS
+        tracking, automatic drive detection, a fuel calculator, or an expense ledger. Deduction amounts are estimates, not tax, legal, or
         accounting advice — consult a qualified tax professional about your situation.
       </div>
     </div>

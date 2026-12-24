@@ -30,8 +30,8 @@ const app = {
   title="MileSaver Privacy Policy"
   description="MileSaver keeps your drives, vehicles, and settings on your device. Google Firebase Analytics and Crashlytics collect limited usage and diagnostic data only, never trip or business-purpose content, and Google Play handles MileSaver Pro subscriptions."
   canonicalPath="/privacy/milesaver/"
-  effective="21 December 2026"
-  reviewed="21 December 2026"
+  effective="24 December 2026"
+  reviewed="24 December 2026"
   effectiveIso="2026-12-21"
   reviewedIso="2026-12-21"
   toc={toc}
@@ -68,7 +68,7 @@ const app = {
     Questions or privacy requests can be sent to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
   </p>
   <p>
-    This policy describes how the current Android release of MileSaver (version 1.0.1) handles
+    This policy describes how the current Android release of MileSaver (version 1.0.2) handles
     information. It applies to the App and its Google Play listing. It does not apply to
     third-party services that have their own privacy policies, such as Google Play or Android
     platform services. The <a href={u('/terms/milesaver/')}>MileSaver Terms of Service</a> cover
@@ -86,12 +86,11 @@ const app = {
       your device. Uninstalling the App or clearing its app data removes that local data.
     </li>
     <li>
-      <strong>Manual logging only; location is optional and not used for logging.</strong> Onboarding
-      may ask for foreground location permission for map-based route features planned for a future
-      release. In version 1.0.1 the “Map route” option in Add Drive is locked/disabled and drives
-      are logged manually with a title and distance. Version 1.0.1 does not include GPS tracking,
-      automatic drive detection, a fuel calculator, or an expense ledger. We do not operate a server
-      or transmit trip or location records to developer servers.
+      <strong>Manual logging only; no location permission is requested or used.</strong> Onboarding
+      does not ask for location access, and the app requests no location permissions. In version
+      1.0.2 drives are logged manually with a title and distance. Version 1.0.2 does not include GPS
+      tracking, automatic drive detection, a fuel calculator, or an expense ledger. We do not
+      operate a server or transmit trip or location records to developer servers.
     </li>
     <li>
       <strong>Diagnostics use Firebase.</strong> Native builds use Google Firebase Analytics and
@@ -122,7 +121,7 @@ const app = {
       <strong>Drive records you create or edit:</strong> drive ID, start and end timestamps, title,
       distance in miles, calculated deduction, classification (Business or Personal), business
       purpose, optional tags, vehicle ID, odometer start/end values, applied rate per mile, whether
-      the drive was manually entered, and created/updated timestamps. In version 1.0.1 drives are
+      the drive was manually entered, and created/updated timestamps. In version 1.0.2 drives are
       logged manually, so the manual title and distance you enter are used; address and coordinate
       fields are reserved for planned map features and are not populated from location in this
       version.
@@ -132,7 +131,7 @@ const app = {
       connection choice if provided, and related settings.
     </li>
     <li>
-      <strong>App settings and preferences:</strong> feature toggles and related configuration.
+      <strong>App settings and preferences:</strong> related local configuration.
     </li>
     <li>
       <strong>Subscription and usage state:</strong> a local subscription snapshot (product ID,
@@ -143,7 +142,7 @@ const app = {
     <li>
       <strong>Geocoding cache (reserved for future map features):</strong> address strings cached
       locally using rounded latitude/longitude keys so repeated locations do not trigger duplicate
-      lookups. Because Map route is locked and location is not used for logging in version 1.0.1,
+      lookups. Because no location-based feature is active in version 1.0.2,
       this cache is not used by logging in the current release.
     </li>
   </ul>
@@ -155,27 +154,27 @@ const app = {
 
   <h2 id="location">4. Location and geocoding</h2>
   <p>
-    The App may ask for optional <strong>foreground location permission</strong> during onboarding,
-    for map-based route features planned for a future release. In the current version (1.0.1), the
-    <strong>“Map route”</strong> option in the Add Drive screen is locked/disabled and cannot be
-    activated. The App does not read or use your location to log a drive in this version: you enter
-    a title and distance manually, and no location permission is needed to save a trip. If you deny
-    location permission, every current feature continues to work.
+    <strong>MileSaver does not request or use location permission in version 1.0.2.</strong> The App
+    declares no location permissions in its Android manifest, and neither onboarding nor any screen
+    asks for location access. You enter a title and distance manually, and no location data is read
+    or needed to save a trip.
   </p>
   <p>
-    Version 1.0.1 is a manual mileage log and does not include GPS tracking, automatic drive
-    detection, a fuel calculator, or an expense ledger. If address or route features are enabled in
+    Version 1.0.2 is a manual mileage log and does not include GPS tracking, automatic drive
+    detection, a fuel calculator, or an expense ledger. Address search, routing, and map display
+    are not active features in this version, and the App makes no geocoder or routing requests.
+    If location-based features (for example address autocomplete or route distance) are enabled in
     a future release, they are expected to use the operating system geocoder (via Expo Location,
     such as <code>reverseGeocodeAsync</code> / <code>geocodeAsync</code>) and may be processed
-    on-device or by your platform provider under that provider’s privacy terms. Map display may
-    rely on Google Maps tiles, which are subject to Google’s terms and privacy policy.
+    on-device or by your platform provider under that provider’s privacy terms; we will update
+    this policy and request any required permissions at the point of use before they are used.
   </p>
   <p>
     We do not operate a server that receives your trip or location records, and the App does not
-    transmit trip or location records to developer servers. The current release (1.0.1) does not
-    include background location, activity recognition, or boot permissions, and it does not run
-    automatic drive detection. If auto-detection is introduced in a future release, we will update
-    this policy and request any required permissions at that time.
+    transmit trip or location records to developer servers. The current release (1.0.2) does not
+    include location, background location, activity recognition, or boot permissions, and it does
+    not run automatic drive detection. If auto-detection is introduced in a future release, we
+    will update this policy and request any required permissions at that time.
   </p>
 
   <h2 id="firebase">5. Analytics and crash diagnostics (Firebase)</h2>
@@ -188,7 +187,7 @@ const app = {
   <ul>
     <li><code>app_opened</code></li>
     <li>
-      <code>drive_created</code> with <code>entry_mode</code> (<code>manual</code> in version 1.0.1;
+      <code>drive_created</code> with <code>entry_mode</code> (<code>manual</code> in version 1.0.2;
       <code>map</code> is reserved for a future release) and <code>category</code>
       (<code>business</code> or <code>personal</code>)
     </li>
